@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Syne:wght@300;400;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Syne:wght@300;400;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="css/variables.css"/>
 <link rel="stylesheet" href="css/base.css"/>
 <link rel="stylesheet" href="css/preloader.css"/>
@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="css/marquee.css"/>
 <link rel="stylesheet" href="css/about.css"/>
 <link rel="stylesheet" href="css/projects.css"/>
+<link rel="stylesheet" href="css/modal.css"/>
 <link rel="stylesheet" href="css/gallery.css"/>
 <link rel="stylesheet" href="css/journey.css"/>
 <link rel="stylesheet" href="css/skills.css"/>
@@ -290,23 +291,27 @@
 <div class="proj-modal" id="projModal" aria-hidden="true">
   <article class="proj-modal-card" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
     <button class="proj-modal-close" id="projModalClose" type="button" aria-label="Close project details">&times;</button>
-    <div class="proj-modal-img" id="projModalVisual"><img id="projModalImg" src="" alt=""></div>
-    <div class="proj-modal-body">
-      <div class="proj-modal-meta" id="projModalMeta"></div>
-      <h2 class="proj-modal-title" id="projModalTitle"></h2>
-      <p class="proj-modal-desc" id="projModalDesc"></p>
-      <div class="proj-modal-section" id="projModalFlowWrap">
-        <h3 class="proj-modal-label">How it works</h3>
-        <div id="projModalFlow"></div>
+    <div class="pm-poster" id="projModalVisual"></div>
+    <div class="pm-body">
+      <div class="pm-top">
+        <div>
+          <div class="pm-kicker"><span class="pm-group" id="projModalGroup"></span><span class="pm-count" id="projModalCount"></span></div>
+          <h2 class="pm-title" id="projModalTitle"></h2>
+          <p class="pm-outcome" id="projModalOutcome"></p>
+          <div class="pm-tags" id="projModalTags"></div>
+        </div>
+        <div class="pm-side" id="projModalSide"></div>
       </div>
-      <div class="proj-modal-section">
-        <h3 class="proj-modal-label">Project Breakdown</h3>
-        <ul class="proj-modal-list" id="projModalList"></ul>
+      <h3 class="pm-label">The build</h3>
+      <div class="pm-psr" id="projModalPsr"></div>
+      <div id="projModalFlowWrap">
+        <h3 class="pm-label">How it works</h3>
+        <ol class="pm-flow" id="projModalFlow"></ol>
       </div>
-      <div class="proj-modal-section" id="projModalLinksWrap">
-        <h3 class="proj-modal-label">Links</h3>
-        <div class="proj-modal-links" id="projModalLinks"></div>
-      </div>
+      <nav class="pm-nav" aria-label="Other projects">
+        <button type="button" id="projModalPrev"></button>
+        <button type="button" id="projModalNext"></button>
+      </nav>
     </div>
   </article>
 </div>
