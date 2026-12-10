@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Syne:wght@300;400;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Syne:wght@300;400;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="css/variables.css"/>
 <link rel="stylesheet" href="css/base.css"/>
 <link rel="stylesheet" href="css/preloader.css"/>
@@ -32,6 +32,8 @@
 <link rel="stylesheet" href="css/marquee.css"/>
 <link rel="stylesheet" href="css/about.css"/>
 <link rel="stylesheet" href="css/projects.css"/>
+<link rel="stylesheet" href="css/modal.css"/>
+<link rel="stylesheet" href="css/gallery.css"/>
 <link rel="stylesheet" href="css/journey.css"/>
 <link rel="stylesheet" href="css/skills.css"/>
 <link rel="stylesheet" href="css/awards.css"/>
@@ -61,11 +63,23 @@
 <body class="loading">
 <div id="scroll-prog"></div>
 
-<div id="preloader">
+<div id="preloader" role="dialog" aria-label="Intro: draw a zero to enter, or press Enter to skip">
+  <canvas class="pl-ice" id="plice" aria-hidden="true"></canvas>
+  <canvas class="pl-ink" id="plink" aria-hidden="true"></canvas>
   <div class="pl-name">Aniket Humbe</div>
-  <div class="pl-bar-wrap"><div class="pl-bar" id="plbar"></div></div>
-  <div class="pl-pct" id="plpct">0%</div>
-  <div class="pl-wipe" id="plwipe"></div>
+  <div class="pl-prompt" id="plprompt">
+    <svg class="pl-guide" viewBox="0 0 120 150" aria-hidden="true">
+      <ellipse cx="60" cy="75" rx="46" ry="62" fill="none" stroke="rgba(245,242,235,.35)" stroke-width="1.5" stroke-dasharray="4 7"/>
+      <circle class="pl-dot" r="4">
+        <animateMotion dur="2.4s" repeatCount="indefinite" path="M60 13 A46 62 0 1 0 60.01 13"/>
+      </circle>
+    </svg>
+    <div class="pl-label">Draw a zero</div>
+    <div class="pl-hint" id="plhint"></div>
+  </div>
+  <div class="pl-count" id="plcount" aria-hidden="true">99</div>
+  <div class="pl-welcome" id="plwelcome" aria-hidden="true" aria-live="polite" data-text="Welcome in. Here's what I've been building."></div>
+  <button class="pl-skip" id="plskip" type="button">Skip intro</button>
 </div>
 
 <nav id="nav">
@@ -94,7 +108,10 @@
 </nav>
 
 <section id="hero">
-  <video id="hImg" class="h-img" src="assets/video/intro-video.mp4" autoplay muted loop playsinline preload="auto" aria-label="Aniket Humbe intro video"></video>
+  <video id="hImg" class="h-img" autoplay muted loop playsinline preload="auto" aria-label="Aniket Humbe intro video playing on a screen in the IVB lounge">
+    <source src="assets/video/hero-ivb.mp4" type="video/mp4">
+    <source src="assets/video/intro-video.mp4" type="video/mp4">
+  </video>
   <div class="h-overlay"></div>
 
   <div class="h-top-row" id="hLayer1">
@@ -120,7 +137,10 @@
        <span class="h-location">Chennai, India · Open to opportunities</span>
       </div>
       <div class="h-actions">
-        <a href="#proj-wrapper" class="h-btn">View Work ↗</a>
+        <div class="h-btns">
+          <button type="button" class="h-btn h-sound" id="hSound" aria-pressed="false"><span class="h-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="h-sound-lbl">Hear my 60s intro</span></button>
+          <a href="#proj-wrapper" class="h-btn">View Work ↗</a>
+        </div>
         <div class="scroll-cue">Scroll to explore</div>
       </div>
     </div>
@@ -137,7 +157,7 @@
 </div>
 
 <section id="about">
-  <div>
+  <div class="abt-left">
     <div class="sec-tag rfade">About</div>
     <div class="about-big sec-reveal-left">
       <span class="cr"><span class="ci">I connect</span></span>
@@ -145,60 +165,61 @@
       <span class="cr"><span class="ci">and AI tools</span></span>
       <span class="cr"><span class="ci">with code.</span></span>
     </div>
-  </div>
-  <div>
-    <div class="abt-wrap sec-reveal delay-2">
-    <svg class="abt-svg" id="abtSvg" viewBox="0 0 440 250" role="img" aria-label="Stats: 22 documented projects, 2 times hackathon winner, 1st in West Zone Olympiad, 15th international rank in CS">
-      <rect class="abt-fill" x="0.5" y="0.5" width="439" height="249" />
-      <rect class="abt-glow" x="0.5" y="0.5" width="439" height="249" />
-      <rect class="abt-border" x="0.5" y="0.5" width="439" height="249" pathLength="1" />
-      <line class="abt-grid" x1="220" y1="0" x2="220" y2="250" pathLength="1" />
-      <line class="abt-grid" x1="0" y1="125" x2="440" y2="125" pathLength="1" />
-      <g class="abt-cell">
-        <text class="abt-num" x="20" y="66"><tspan class="abt-n" data-to="22">22</tspan></text>
-        <text class="abt-lbl" id="abtL0" x="20" y="94">Documented Projects</text>
-      </g>
-      <g class="abt-cell">
-        <text class="abt-num" x="240" y="66"><tspan class="abt-n" data-to="2">2</tspan><tspan class="abt-sfx">×</tspan></text>
-        <text class="abt-lbl" id="abtL1" x="240" y="94">Hackathon Wins</text>
-      </g>
-      <g class="abt-cell">
-        <text class="abt-num" x="20" y="191"><tspan class="abt-n" data-to="1">1</tspan><tspan class="abt-sfx">st</tspan></text>
-        <text class="abt-lbl" id="abtL2" x="20" y="219">West Zone Olympiad</text>
-      </g>
-      <g class="abt-cell">
-        <text class="abt-num" x="240" y="191"><tspan class="abt-n" data-to="15">15</tspan><tspan class="abt-sfx">th</tspan></text>
-        <text class="abt-lbl" id="abtL3" x="240" y="219">International Rank CS</text>
-      </g>
-      <rect class="abt-cursor" id="abtCursor" x="400" y="209" width="7" height="12" />
-      <rect class="abt-scan" x="0" y="0" width="440" height="2" />
-    </svg>
-    </div>
     <p class="about-txt sec-reveal delay-2">I'm <strong>Aniket Humbe</strong>, a first-year BS Data Science and Applications student at <strong>IIT Madras</strong> and a builder at the <strong>Institute of Venture Building, Chennai</strong>. I work across CRM infrastructure, data pipelines, growth automation, edge AI, computer vision, and product interfaces.</p>
+    <dl class="abt-now sec-reveal delay-2">
+      <div><dt>Now</dt><dd>Product Marketing Intern, Hexalog</dd></div>
+      <div><dt>Building</dt><dd>Co-Founder &amp; CTO, INHAUS Coffee</dd></div>
+    </dl>
+  </div>
+  <div class="abt-grid" id="abtGrid" role="list" aria-label="Highlights">
+    <div class="abt-tile t-ink" role="listitem" style="--i:0;--r:-2.5deg">
+      <div class="abt-num"><span class="abt-n" data-to="24">24</span></div>
+      <div class="abt-lbl">Documented projects</div>
+    </div>
+    <div class="abt-tile t-red" role="listitem" style="--i:1;--r:2deg">
+      <div class="abt-num"><span class="abt-n" data-to="2">2</span><span class="abt-sfx abt-x">&times;</span></div>
+      <div class="abt-lbl">Hackathon wins</div>
+    </div>
+    <div class="abt-tile t-green" role="listitem" style="--i:2;--r:1.5deg">
+      <div class="abt-num"><span class="abt-n" data-to="1">1</span><span class="abt-sfx">st</span></div>
+      <div class="abt-lbl">West Zone Olympiad</div>
+    </div>
+    <div class="abt-tile t-cream" role="listitem" style="--i:3;--r:-1.5deg">
+      <div class="abt-num"><span class="abt-n" data-to="15">15</span><span class="abt-sfx">th</span></div>
+      <div class="abt-lbl">International rank, CS</div>
+    </div>
   </div>
 </section>
 
 <section id="proj-wrapper" aria-labelledby="projects-title">
-  <div class="projects-head">
+  <div class="zg-head">
     <div>
       <div class="sec-tag">Selected systems</div>
-      <h2 id="projects-title">Selected<br><em>work.</em></h2>
+      <h2 id="projects-title">Work in <em>zero gravity.</em></h2>
     </div>
-    <div>
-      <p>Twenty-two projects, grouped by layer. Open one to read the problem, the build and the result.</p>
-    </div>
+    <p><span id="zgTotal">24</span> projects in orbit. Drag to spin, click the front card to open it.</p>
   </div>
   <div class="filter-bar" aria-label="Filter projects by system layer">
-    <button class="filter-btn" type="button" data-filter="All" aria-pressed="true">All systems</button>
+    <button class="filter-btn" type="button" data-filter="All" aria-pressed="true">All work</button>
     <button class="filter-btn" type="button" data-filter="Data and Infrastructure" aria-pressed="false">Data and infrastructure</button>
     <button class="filter-btn" type="button" data-filter="Growth and Automation" aria-pressed="false">Growth and automation</button>
     <button class="filter-btn" type="button" data-filter="Product and Interfaces" aria-pressed="false">Product and interfaces</button>
   </div>
-  <div class="helix-wrap" id="projectsCarousel">
-    <div class="helix-stage" id="helixStage" role="region" aria-roledescription="carousel" aria-label="Projects. Drag to spin, arrow keys to step.">
-      <div class="helix" id="helix"></div>
+  <div class="zg-stage" id="zgStage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Projects. Arrow keys to spin, Enter to open the front project.">
+    <div class="zg-room" aria-hidden="true"></div>
+    <div class="zg-orbit" id="zgOrbit">
+      <div class="zg-core" id="zgCore" aria-hidden="true">
+        <picture><source srcset="assets/images/me-cutout.webp" type="image/webp"><img src="assets/images/me-cutout.png" alt="" onerror="this.closest('.zg-core').classList.add('zg-core-empty');this.parentNode.remove()"></picture>
+        <span class="zg-core-ph">A</span>
+      </div>
+      <div class="zg-cards" id="zgCards"></div>
     </div>
-    <p class="helix-hint" aria-hidden="true">Drag to spin &middot; click a card to open</p>
+    <div class="zg-label" id="zgLabel" aria-hidden="true"></div>
+    <div class="zg-foot">
+      <div class="zg-now"><span class="zg-count" id="zgCount">01 / 22</span><span id="zgNow"></span></div>
+      <button class="zg-view" id="zgView" type="button">View work &#8599;</button>
+      <button class="zg-toggle" id="zgGravity" type="button" role="switch" aria-checked="true"><span>Zero gravity</span><i aria-hidden="true"></i></button>
+    </div>
   </div>
 </section>
 
@@ -212,30 +233,45 @@
       <div class="sec-tag">Background</div>
       <h2 class="jrn-h2">My <em>Background</em></h2>
     </div>
-    <div class="jrn-note">Experience, Education &amp; Leadership</div>
+    <div class="jrn-chips" aria-hidden="true"><span class="c-ink">Experience</span><span class="c-red">Education</span><span class="c-green">Leadership</span></div>
   </div>
-  <div class="jrn-grid sec-reveal">
-    <div class="jcol" data-journey="experience">
-      <div class="jcol-lbl">Experience</div>
+  <div class="jrn-layout">
+    <div class="jrn-exp sec-reveal">
+      <h3 class="jcol-lbl"><b>01</b>Experience</h3>
+      <ol class="jtl" data-journey="experience"></ol>
     </div>
-    <div class="jcol" data-journey="education">
-      <div class="jcol-lbl">Education</div>
-    </div>
-    <div class="jcol" data-journey="leadership">
-      <div class="jcol-lbl">Leadership &amp; Awards</div>
+    <div class="jrn-side">
+      <div class="jblock sec-reveal delay-1">
+        <h3 class="jcol-lbl"><b>02</b>Education</h3>
+        <div class="jstack" data-journey="education"></div>
+      </div>
+      <div class="jblock sec-reveal delay-2">
+        <h3 class="jcol-lbl"><b>03</b>Leadership</h3>
+        <div class="jstack" data-journey="leadership"></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="skills">
-  <div class="sec-tag sec-reveal">Technical</div>
-  <h2 class="sk-h2 sec-reveal delay-1">Tech <em>Stack</em></h2>
+  <div class="sk-hdr">
+    <div>
+      <div class="sec-tag sec-reveal">Technical</div>
+      <h2 class="sk-h2 sec-reveal delay-1">Tech <em>Stack</em></h2>
+    </div>
+    <p class="sk-hint sec-reveal delay-1">Tap a tool to open the project it was used in.</p>
+  </div>
   <div id="sklist" class="rfade sk-grid"></div>
 </section>
 
 <section id="awards">
-  <div class="sec-tag sec-reveal">Recognition</div>
-  <h2 class="aw-h2 sec-reveal delay-1">Certs &amp; <em>Awards</em></h2>
+  <div class="aw-hdr">
+    <div>
+      <div class="sec-tag sec-reveal">Recognition</div>
+      <h2 class="aw-h2 sec-reveal delay-1">Certs &amp; <em>Awards</em></h2>
+    </div>
+    <div class="aw-count sec-reveal delay-1"><span id="awCount">09</span><small>verified<br>certificates</small></div>
+  </div>
   <div class="aw-grid sec-reveal delay-2" id="awardsGrid"></div>
 </section>
 
@@ -263,23 +299,27 @@
 <div class="proj-modal" id="projModal" aria-hidden="true">
   <article class="proj-modal-card" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
     <button class="proj-modal-close" id="projModalClose" type="button" aria-label="Close project details">&times;</button>
-    <div class="proj-modal-img" id="projModalVisual"><img id="projModalImg" src="" alt=""></div>
-    <div class="proj-modal-body">
-      <div class="proj-modal-meta" id="projModalMeta"></div>
-      <h2 class="proj-modal-title" id="projModalTitle"></h2>
-      <p class="proj-modal-desc" id="projModalDesc"></p>
-      <div class="proj-modal-section" id="projModalFlowWrap">
-        <h3 class="proj-modal-label">How it works</h3>
-        <div id="projModalFlow"></div>
+    <div class="pm-poster" id="projModalVisual"></div>
+    <div class="pm-body">
+      <div class="pm-top">
+        <div>
+          <div class="pm-kicker"><span class="pm-group" id="projModalGroup"></span><span class="pm-count" id="projModalCount"></span></div>
+          <h2 class="pm-title" id="projModalTitle"></h2>
+          <p class="pm-outcome" id="projModalOutcome"></p>
+          <div class="pm-tags" id="projModalTags"></div>
+        </div>
+        <div class="pm-side" id="projModalSide"></div>
       </div>
-      <div class="proj-modal-section">
-        <h3 class="proj-modal-label">Project Breakdown</h3>
-        <ul class="proj-modal-list" id="projModalList"></ul>
+      <h3 class="pm-label">The build</h3>
+      <div class="pm-psr" id="projModalPsr"></div>
+      <div id="projModalFlowWrap">
+        <h3 class="pm-label">How it works</h3>
+        <ol class="pm-flow" id="projModalFlow"></ol>
       </div>
-      <div class="proj-modal-section" id="projModalLinksWrap">
-        <h3 class="proj-modal-label">Links</h3>
-        <div class="proj-modal-links" id="projModalLinks"></div>
-      </div>
+      <nav class="pm-nav" aria-label="Other projects">
+        <button type="button" id="projModalPrev"></button>
+        <button type="button" id="projModalNext"></button>
+      </nav>
     </div>
   </article>
 </div>

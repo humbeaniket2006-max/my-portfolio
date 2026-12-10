@@ -1,73 +1,123 @@
 import { projects } from '../data/projects.js';
-import { placeholder, flowDiagram } from './project-card.js';
+import { placeholder } from './project-card.js';
+import { esc } from './helpers.js';
 
 const modal = document.getElementById('projModal');
+const card = modal.querySelector('.proj-modal-card');
 const visual = document.getElementById('projModalVisual');
-const meta = document.getElementById('projModalMeta');
+const group = document.getElementById('projModalGroup');
+const count = document.getElementById('projModalCount');
 const title = document.getElementById('projModalTitle');
-const description = document.getElementById('projModalDesc');
+const outcome = document.getElementById('projModalOutcome');
+const tags = document.getElementById('projModalTags');
+const side = document.getElementById('projModalSide');
+const psr = document.getElementById('projModalPsr');
 const flow = document.getElementById('projModalFlow');
-const list = document.getElementById('projModalList');
-const links = document.getElementById('projModalLinks');
-const linksSection = document.getElementById('projModalLinksWrap');
+const flowWrap = document.getElementById('projModalFlowWrap');
+const prevBtn = document.getElementById('projModalPrev');
+const nextBtn = document.getElementById('projModalNext');
 const closeButton = document.getElementById('projModalClose');
+
+let list = projects;
+let current = 0;
+let lastFocus = null;
+
+const slug = p => (p.image || '').split('/').pop().replace(/-720\.webp$|\.webp$|\.png$|\.jpe?g$/, '');
+const posterOf = p => p.thumb || (slug(p) ? `assets/images/work/thumbs/${slug(p)}.webp` : '');
 
 function modalVisual(project) {
   if (project.demoClip) {
-    return `<video src="${project.demoClip}" autoplay muted loop playsinline aria-label="${project.title} demo clip"></video>`;
+    return `<video src="${esc(project.demoClip)}" autoplay muted loop playsinline aria-label="${esc(project.title)} demo clip"></video>`;
   }
-  if (project.image) {
-    return `<img src="${project.image}" alt="${project.title} project preview">`;
+  const poster = posterOf(project);
+  if (poster) {
+    const fallback = project.image ? ` onerror="this.onerror=null;this.src='${esc(project.image)}'"` : '';
+    return `<img src="${esc(poster)}" alt="${esc(project.title)} poster"${fallback}>`;
   }
   return placeholder(project, projects.indexOf(project));
 }
 
-export function openProject(project) {
+function summaryOf(project) {
+  if (project.outcome) return project.outcome;
+  const first = (project.result || project.solution || '').match(/^.*?[.!?](?=\s|$)/);
+  return first ? first[0] : '';
+}
+
+function render(project) {
   visual.innerHTML = modalVisual(project);
-  visual.classList.remove('is-empty');
+  group.textContent = project.group || 'Project';
+  count.textContent = `${String(current + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
   title.textContent = project.title;
-  meta.textContent = project.tags.slice(0, 3).join(' · ');
-  description.textContent = project.problem;
-  flow.innerHTML = flowDiagram(project);
 
-  list.innerHTML = '';
-  [['Problem', project.problem], ['Solution', project.solution], ['Result', project.result]]
-    .filter(([, text]) => text)
-    .forEach(([label, text]) => {
-      const item = document.createElement('li');
-      item.textContent = label + ': ' + text;
-      list.appendChild(item);
-    });
+  const summary = summaryOf(project);
+  outcome.innerHTML = summary ? `<span>${esc(summary)}</span>` : '';
+  outcome.hidden = !summary;
 
-  links.innerHTML = '';
+  tags.innerHTML = (project.tags || []).map(t => `<span class="pm-tag">${esc(t)}</span>`).join('');
+
   if (project.link) {
-    const anchor = document.createElement('a');
-    anchor.href = project.link;
-    anchor.target = '_blank';
-    anchor.rel = 'noopener';
-    anchor.textContent = project.linkLabel + ' ↗';
-    links.appendChild(anchor);
+    const label = project.linkLabel || (/github\.com/.test(project.link) ? 'GitHub' : 'Open project');
+    side.innerHTML = `<a class="pm-cta" href="${esc(project.link)}" target="_blank" rel="noopener">${esc(label)} <span aria-hidden="true">&#8599;</span></a>`;
+  } else {
+    side.innerHTML = `<p class="pm-private">No public link for this one. Happy to walk through it on a call.</p>`;
   }
-  linksSection.style.display = project.link ? '' : 'none';
 
+  psr.innerHTML = [['Problem', project.problem], ['Solution', project.solution], ['Result', project.result]]
+    .filter(([, text]) => text)
+    .map(([label, text], i) => `<article><h4><b>0${i + 1}</b>${label}</h4><p>${esc(text)}</p></article>`)
+    .join('');
+
+  const steps = (project.diagram || []).filter(Boolean);
+  flow.innerHTML = steps.map(s => `<li><span>${esc(s)}</span></li>`).join('');
+  flowWrap.hidden = steps.length < 2;
+
+  const prev = list[(current - 1 + list.length) % list.length];
+  const next = list[(current + 1) % list.length];
+  prevBtn.innerHTML = `<small>&larr; Previous</small><strong>${esc(prev.title)}</strong>`;
+  nextBtn.innerHTML = `<small>Next &rarr;</small><strong>${esc(next.title)}</strong>`;
+  prevBtn.parentElement.hidden = list.length < 2;
+
+  card.style.animation = 'none';
+  void card.offsetWidth;
+  card.style.animation = '';
+  modal.scrollTop = 0;
+}
+
+export function openProject(project, from) {
+  list = Array.isArray(from) && from.includes(project) ? from : projects;
+  current = Math.max(0, list.indexOf(project));
+  if (!modal.classList.contains('open')) lastFocus = document.activeElement;
+  render(project);
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('proj-modal-lock');
   closeButton.focus({ preventScroll: true });
 }
 
+function step(dir) {
+  current = (current + dir + list.length) % list.length;
+  render(list[current]);
+}
+
 function closeProject() {
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('proj-modal-lock');
+  visual.innerHTML = '';
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
 }
 
 export function initProjectModal() {
   closeButton.addEventListener('click', closeProject);
+  prevBtn.addEventListener('click', () => step(-1));
+  nextBtn.addEventListener('click', () => step(1));
   modal.addEventListener('click', e => {
     if (e.target === modal) closeProject();
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && modal.classList.contains('open')) closeProject();
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeProject();
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
   });
 }
