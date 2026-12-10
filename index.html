@@ -107,7 +107,10 @@
 </nav>
 
 <section id="hero">
-  <video id="hImg" class="h-img" src="assets/video/intro-video.mp4" autoplay muted loop playsinline preload="auto" aria-label="Aniket Humbe intro video"></video>
+  <video id="hImg" class="h-img" autoplay muted loop playsinline preload="auto" aria-label="Aniket Humbe intro video playing on a screen in the IVB lounge">
+    <source src="assets/video/hero-ivb.mp4" type="video/mp4">
+    <source src="assets/video/intro-video.mp4" type="video/mp4">
+  </video>
   <div class="h-overlay"></div>
 
   <div class="h-top-row" id="hLayer1">
@@ -133,7 +136,10 @@
        <span class="h-location">Chennai, India · Open to opportunities</span>
       </div>
       <div class="h-actions">
-        <a href="#proj-wrapper" class="h-btn">View Work ↗</a>
+        <div class="h-btns">
+          <button type="button" class="h-btn h-sound" id="hSound" aria-pressed="false"><span class="h-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="h-sound-lbl">Hear my 60s intro</span></button>
+          <a href="#proj-wrapper" class="h-btn">View Work ↗</a>
+        </div>
         <div class="scroll-cue">Scroll to explore</div>
       </div>
     </div>

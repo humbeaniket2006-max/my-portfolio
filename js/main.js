@@ -12,6 +12,7 @@ import { runPreloader } from './preloader.js';
 import { initHeroParallax } from './hero-parallax.js';
 import { initReveals } from './reveals.js';
 import { initAboutStats } from './about-stats.js';
+import { initHeroSound } from './hero-sound.js';
 
 renderMarquees();
 renderJourney();
@@ -30,5 +31,6 @@ runPreloader(() => {
   initHeroParallax();
   initReveals();
   initAboutStats();
+  initHeroSound();
   document.getElementById('footer-year').textContent = '© ' + new Date().getFullYear() + ' Aniket Humbe';
 });

@@ -39,3 +39,17 @@
 .h-btn{transition:all .3s cubic-bezier(.34,1.56,.64,1)}
 .scroll-ind-line{animation:sdrop 2s 2.6s infinite}
 .h-location{margin-top:6px;display:block}
+/* Hero background is the IVB lounge with the intro video on the wall TV (right side).
+   Keep the TV in frame when narrow screens crop the 16:9 video. */
+.h-img{object-position:68% center}
+@media(max-width:900px){.h-img{object-position:80% center}}
+.h-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.h-sound{cursor:pointer;font:inherit;font-family:var(--mono);font-size:10px}
+.h-eq{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
+.h-eq i{display:block;width:2px;height:4px;background:currentColor;border-radius:1px}
+.h-sound[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.h-sound[aria-pressed="true"] .h-eq i{animation:hEq .9s ease-in-out infinite}
+.h-sound[aria-pressed="true"] .h-eq i:nth-child(2){animation-delay:.2s}
+.h-sound[aria-pressed="true"] .h-eq i:nth-child(3){animation-delay:.4s}
+@keyframes hEq{0%,100%{height:3px}50%{height:11px}}
+@media(max-width:600px){.h-btns{justify-content:flex-start}}
