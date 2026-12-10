@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="css/marquee.css"/>
 <link rel="stylesheet" href="css/about.css"/>
 <link rel="stylesheet" href="css/projects.css"/>
+<link rel="stylesheet" href="css/gallery.css"/>
 <link rel="stylesheet" href="css/journey.css"/>
 <link rel="stylesheet" href="css/skills.css"/>
 <link rel="stylesheet" href="css/awards.css"/>
@@ -191,26 +192,34 @@
 </section>
 
 <section id="proj-wrapper" aria-labelledby="projects-title">
-  <div class="projects-head">
+  <div class="zg-head">
     <div>
       <div class="sec-tag">Selected systems</div>
-      <h2 id="projects-title">Selected<br><em>work.</em></h2>
+      <h2 id="projects-title">Work in <em>zero gravity.</em></h2>
     </div>
-    <div>
-      <p>Twenty-two projects, grouped by layer. Open one to read the problem, the build and the result.</p>
-    </div>
+    <p><span id="zgTotal">22</span> projects in orbit. Drag to spin, click the front card to open it.</p>
   </div>
   <div class="filter-bar" aria-label="Filter projects by system layer">
-    <button class="filter-btn" type="button" data-filter="All" aria-pressed="true">All systems</button>
+    <button class="filter-btn" type="button" data-filter="All" aria-pressed="true">All work</button>
     <button class="filter-btn" type="button" data-filter="Data and Infrastructure" aria-pressed="false">Data and infrastructure</button>
     <button class="filter-btn" type="button" data-filter="Growth and Automation" aria-pressed="false">Growth and automation</button>
     <button class="filter-btn" type="button" data-filter="Product and Interfaces" aria-pressed="false">Product and interfaces</button>
   </div>
-  <div class="helix-wrap" id="projectsCarousel">
-    <div class="helix-stage" id="helixStage" role="region" aria-roledescription="carousel" aria-label="Projects. Drag to spin, arrow keys to step.">
-      <div class="helix" id="helix"></div>
+  <div class="zg-stage" id="zgStage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Projects. Arrow keys to spin, Enter to open the front project.">
+    <div class="zg-room" aria-hidden="true"></div>
+    <div class="zg-orbit" id="zgOrbit">
+      <div class="zg-core" id="zgCore" aria-hidden="true">
+        <picture><source srcset="assets/images/me-cutout.webp" type="image/webp"><img src="assets/images/me-cutout.png" alt="" onerror="this.closest('.zg-core').classList.add('zg-core-empty');this.parentNode.remove()"></picture>
+        <span class="zg-core-ph">A</span>
+      </div>
+      <div class="zg-cards" id="zgCards"></div>
     </div>
-    <p class="helix-hint" aria-hidden="true">Drag to spin &middot; click a card to open</p>
+    <div class="zg-label" id="zgLabel" aria-hidden="true"></div>
+    <div class="zg-foot">
+      <div class="zg-now"><span class="zg-count" id="zgCount">01 / 22</span><span id="zgNow"></span></div>
+      <button class="zg-view" id="zgView" type="button">View work &#8599;</button>
+      <button class="zg-toggle" id="zgGravity" type="button" role="switch" aria-checked="true"><span>Zero gravity</span><i aria-hidden="true"></i></button>
+    </div>
   </div>
 </section>
 

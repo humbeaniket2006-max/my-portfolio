@@ -4,7 +4,7 @@ import { renderSkills } from './skills.js';
 import { renderAwards } from './awards.js';
 import { renderContact } from './contact.js';
 import { initProjectModal } from './project-modal.js';
-import { initProjectVortex } from './project-vortex.js';
+import { initProjectGallery } from './project-gallery.js';
 import { addProjectSchema } from './project-schema.js';
 import { initToolTilt } from './tool-tilt.js';
 import { initMobileNav, initNavScrollState } from './nav.js';
@@ -20,7 +20,7 @@ renderAwards();
 renderContact();
 
 initProjectModal();
-initProjectVortex();
+initProjectGallery();
 addProjectSchema();
 initToolTilt();
 initMobileNav();
