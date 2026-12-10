@@ -23,19 +23,18 @@
 .pl-skip.show{opacity:1}
 .pl-skip:hover,.pl-skip:focus-visible{color:#f5f2eb;outline:none;border-color:#f5f2eb}
 
-/* welcome line */
-.pl-welcome{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8vw;font-family:var(--serif);font-weight:700;font-size:clamp(30px,5.2vw,76px);line-height:1.12;letter-spacing:-.01em;color:var(--fg);pointer-events:none;visibility:hidden}
-.pl-line{max-width:16ch;margin:0}
-#preloader.pl-welcoming{cursor:default}
-#preloader.pl-welcoming .pl-welcome{visibility:visible}
-#preloader.pl-welcoming .pl-name,#preloader.pl-welcoming .pl-count{display:none}
-.pl-welcome .pl-word{display:inline-block;white-space:pre;opacity:0;animation:plWordDrop .7s cubic-bezier(.22,1,.36,1) both}
-.pl-welcome .pl-word:last-child{font-style:italic;color:var(--accent)}
+/* welcome line on the draw screen, above the zero guide */
+.pl-hello{margin:0 0 6px;max-width:min(18ch,86vw);text-align:center;font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,52px);line-height:1.12;letter-spacing:-.01em;color:#f5f2eb;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.pl-hello .pl-word{display:inline-block;white-space:pre;opacity:0}
+.pl-hello .pl-word:last-child{font-style:italic;color:#bfe6cf}
+.pl-prompt.show .pl-hello .pl-word{animation:plWordDrop .7s cubic-bezier(.22,1,.36,1) both}
 @keyframes plWordDrop{
   from{opacity:0;transform:translateY(-.55em);filter:blur(14px)}
   60%{opacity:1;filter:blur(2px)}
   to{opacity:1;transform:none;filter:blur(0)}
 }
+@media (max-width:600px){.pl-hello{font-size:clamp(22px,7vw,32px)}}
+@media (prefers-reduced-motion:reduce){.pl-prompt.show .pl-hello .pl-word{animation:plIn .5s both}}
 
 #preloader.pl-shake .pl-label{animation:plShake .4s}
 @keyframes plShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
@@ -49,5 +48,4 @@
 }
 @media (prefers-reduced-motion:reduce){
   .pl-guide .pl-dot{display:none}
-  .pl-welcome .pl-word{animation:plIn .5s both}
 }

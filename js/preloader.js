@@ -147,6 +147,20 @@ export function runPreloader(onDone) {
 
   function armDrawing() {
     if (succeeded) return;
+    const hello = document.getElementById('plhello');
+    if (hello && !hello.childElementCount) {
+      const words = (hello.dataset.text || '').trim().split(/\s+/);
+      hello.setAttribute('aria-label', hello.dataset.text || '');
+      words.forEach((w, i) => {
+        const span = document.createElement('span');
+        span.className = 'pl-word';
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = w;
+        span.style.animationDelay = (reduced ? 0 : i * 110) + 'ms';
+        hello.appendChild(span);
+        if (i < words.length - 1) hello.appendChild(document.createTextNode(' '));
+      });
+    }
     armed = true;
     prompt.classList.add('show');
     skip.classList.add('show');
@@ -280,41 +294,9 @@ export function runPreloader(onDone) {
       state.flash = k;
       if (!U) root.style.background = k > 0.5 ? 'var(--bg)' : '';
       if (k < 1) return requestAnimationFrame(flash);
-      showWelcome();
-    })(s);
-  }
-
-  /* ---------- welcome line: words drop in out of a blur ---------- */
-  function showWelcome() {
-    const box = document.getElementById('plwelcome');
-    const text = (box && box.dataset.text || '').trim();
-    if (!text) return leave();
-    box.textContent = '';
-    const line = document.createElement('p');
-    line.className = 'pl-line';
-    box.appendChild(line);
-    const words = text.split(/\s+/);
-    const STAGGER = reduced ? 0 : 110;
-    words.forEach((w, i) => {
-      const span = document.createElement('span');
-      span.className = 'pl-word';
-      span.textContent = w;
-      span.style.animationDelay = (i * STAGGER) + 'ms';
-      line.appendChild(span);
-      if (i < words.length - 1) line.appendChild(document.createTextNode(' '));
-    });
-    box.setAttribute('aria-hidden', 'false');
-    root.classList.add('pl-welcoming');
-    const total = (words.length - 1) * STAGGER + 700 + (reduced ? 900 : 1300);
-    const timer = setTimeout(leave, total);
-    const early = (e) => { if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== 'Escape') return; clearTimeout(timer); leave(); };
-    root.addEventListener('pointerdown', early, { once: true });
-    addEventListener('keydown', early);
-    function leave() {
-      removeEventListener('keydown', early);
       root.classList.add('pl-gone');
       setTimeout(finish, 650);
-    }
+    })(s);
   }
 
   // The button is invisible until drawing is armed, so ignore it before then.
