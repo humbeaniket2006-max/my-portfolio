@@ -99,6 +99,29 @@ function step(dir) {
   render(list[current]);
 }
 
+// While the modal is open, Tab and Shift+Tab cycle through its own controls
+// (close, project link, Previous, Next) and never reach the page behind it.
+const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, video[controls], [tabindex]:not([tabindex="-1"])';
+
+function focusables() {
+  return [...card.querySelectorAll(FOCUSABLE)].filter(el => !el.closest('[hidden]') && el.getClientRects().length);
+}
+
+function trapFocus(e) {
+  const items = focusables();
+  if (!items.length) { e.preventDefault(); return; }
+  const first = items[0];
+  const last = items[items.length - 1];
+  const inside = card.contains(document.activeElement);
+  if (e.shiftKey && (!inside || document.activeElement === first)) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && (!inside || document.activeElement === last)) {
+    e.preventDefault();
+    first.focus();
+  }
+}
+
 function closeProject() {
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
@@ -116,7 +139,8 @@ export function initProjectModal() {
   });
   document.addEventListener('keydown', e => {
     if (!modal.classList.contains('open')) return;
-    if (e.key === 'Escape') closeProject();
+    if (e.key === 'Tab') trapFocus(e);
+    else if (e.key === 'Escape') closeProject();
     else if (e.key === 'ArrowRight') step(1);
     else if (e.key === 'ArrowLeft') step(-1);
   });
