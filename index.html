@@ -233,17 +233,22 @@
       <div class="sec-tag">Background</div>
       <h2 class="jrn-h2">My <em>Background</em></h2>
     </div>
-    <div class="jrn-note">Experience, Education &amp; Leadership</div>
+    <div class="jrn-chips" aria-hidden="true"><span class="c-ink">Experience</span><span class="c-red">Education</span><span class="c-green">Leadership</span></div>
   </div>
-  <div class="jrn-grid sec-reveal">
-    <div class="jcol" data-journey="experience">
-      <div class="jcol-lbl">Experience</div>
+  <div class="jrn-layout">
+    <div class="jrn-exp sec-reveal">
+      <h3 class="jcol-lbl"><b>01</b>Experience</h3>
+      <ol class="jtl" data-journey="experience"></ol>
     </div>
-    <div class="jcol" data-journey="education">
-      <div class="jcol-lbl">Education</div>
-    </div>
-    <div class="jcol" data-journey="leadership">
-      <div class="jcol-lbl">Leadership &amp; Awards</div>
+    <div class="jrn-side">
+      <div class="jblock sec-reveal delay-1">
+        <h3 class="jcol-lbl"><b>02</b>Education</h3>
+        <div class="jstack" data-journey="education"></div>
+      </div>
+      <div class="jblock sec-reveal delay-2">
+        <h3 class="jcol-lbl"><b>03</b>Leadership</h3>
+        <div class="jstack" data-journey="leadership"></div>
+      </div>
     </div>
   </div>
 </section>

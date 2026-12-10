@@ -1,29 +1,64 @@
-#journey{padding:115px 52px;background:var(--bg)}
-.jrn-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px}
+#journey{position:relative;padding:115px 52px 120px;background:var(--bg)}
+.jrn-hdr{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:60px}
 .jrn-h2{font-family:var(--serif);font-size:clamp(40px,6vw,78px);font-weight:900;line-height:.93;color:var(--fg)}
 .jrn-h2 em{font-style:italic;color:var(--muted2)}
-.jrn-note{font-size:11px;color:var(--muted);font-family:var(--sans);max-width:170px;line-height:1.65;text-align:right}
-.jrn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
-.jcol{padding:32px 26px;background:var(--bg)}
-.jcol-lbl{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--border);font-family:var(--mono)}
-.jitem{padding:16px 0;border-bottom:1px solid rgba(15,14,11,.05);transition:padding-left .25s}
-.jitem:hover{padding-left:8px}
-.jitem:last-child{border-bottom:none}
-.jdate{font-size:9px;color:var(--accent);letter-spacing:.1em;margin-bottom:4px;font-family:var(--mono)}
-.jtitle{font-family:var(--serif);font-size:14px;font-weight:700;margin-bottom:4px;color:var(--fg)}
-.jsub{font-size:11.5px;color:var(--muted);line-height:1.65;font-family:var(--sans);font-weight:300}
+.jrn-chips{display:flex;gap:8px;flex-wrap:wrap}
+.jrn-chips span{padding:8px 13px;border:2px solid #141210;border-radius:8px;font:700 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.jrn-chips .c-ink{background:#141210;color:#f3e7d7;transform:rotate(-2deg)}
+.jrn-chips .c-red{background:#e8344a;color:#f3e7d7;transform:rotate(1.5deg)}
+.jrn-chips .c-green{background:#1d8a42;color:#f3e7d7;transform:rotate(-1deg)}
+
+.jrn-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:start}
+.jcol-lbl{display:flex;align-items:baseline;gap:10px;margin-bottom:26px;font:700 11px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--fg)}
+.jcol-lbl b{font:400 30px/1 'Anton',var(--sans);letter-spacing:0;color:#e8344a}
+.jblock + .jblock{margin-top:48px}
+.jblock + .jblock .jcol-lbl b{color:#1d8a42}
+
+/* Experience timeline */
+.jtl{position:relative;list-style:none;display:grid;gap:26px;padding-left:34px}
+.jtl::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(#141210 0 8px,transparent 8px 14px)}
+.jtl .jcard::before{content:'';position:absolute;left:-32px;top:28px;width:16px;height:16px;border:2.5px solid #141210;border-radius:50%;background:var(--bg)}
+.jtl .jcard.is-now::before{background:#1d8a42;box-shadow:0 0 0 0 rgba(29,138,66,.5);animation:jPulse 2s ease-out infinite}
+@keyframes jPulse{0%{box-shadow:0 0 0 0 rgba(29,138,66,.5)}100%{box-shadow:0 0 0 12px rgba(29,138,66,0)}}
+
+.jcard{position:relative;display:grid;grid-template-columns:1fr;gap:16px;padding:20px 22px;background:#fff;border:2px solid #141210;border-radius:16px;box-shadow:6px 6px 0 var(--sh,#141210);transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.jcard.has-logo{grid-template-columns:54px 1fr}
+.jcard:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--sh,#141210)}
+.jcard.t-red{--sh:#e8344a}
+.jcard.t-green{--sh:#1d8a42}
+.jcard.t-ink{--sh:#141210}
+.j-education.jcard,.j-leadership.jcard{padding:16px 18px;box-shadow:5px 5px 0 var(--sh)}
+.jstack{display:grid;gap:18px}
+
+.jlogo{width:54px;height:54px;border-radius:12px;border:2px solid #141210;display:grid;place-items:center;overflow:hidden;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.jcard:hover .jlogo{transform:rotate(-6deg)}
+.jlogo svg{width:28px;height:28px}
+.jlogo img{width:84%;height:84%;object-fit:contain}
+.jlogo-mono{font:italic 900 19px/1 var(--serif);letter-spacing:-.02em}
+.jlogo-sm{font-size:13px;letter-spacing:0}
+
+.jmeta{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.jdate{font:10px var(--mono);letter-spacing:.12em;color:var(--muted)}
+.jnow{padding:3px 8px;border-radius:5px;background:#1d8a42;color:#f3e7d7;font:700 9px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.jtitle{font:900 19px/1.15 var(--serif);color:var(--fg);transition:color .2s}
+.j-education .jtitle,.j-leadership .jtitle{font-size:17px}
+.jcard:hover .jtitle{color:#e8344a}
+.jorg{margin:3px 0 8px;font:700 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.jsub{margin-top:4px;font:300 13.5px/1.65 var(--sans);color:var(--muted)}
+.jcert-link{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:6px 10px;border:1.5px solid #141210;border-radius:100px;font:700 9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#141210;transition:background .2s,color .2s}
+.jcert-link:hover{background:#141210;color:#f3e7d7}
+
+@media(max-width:1000px){.jrn-layout{grid-template-columns:1fr;gap:56px}}
 @media(max-width:900px){
-  #journey{padding:72px 22px}
-  .jrn-hdr{flex-direction:column;align-items:flex-start;gap:12px}
-  .jrn-grid{grid-template-columns:1fr}
+  #journey{padding:72px 22px 84px}
+  .jrn-hdr{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:40px}
 }
 @media(max-width:480px){
   .jrn-h2{font-size:clamp(30px,10vw,50px)}
+  .jtl{padding-left:26px}
+  .jtl::before{left:6px}
+  .jtl .jcard::before{left:-27px;width:14px;height:14px}
+  .jcard,.jcard.has-logo{grid-template-columns:1fr;padding:18px}
+  .jcard.has-logo .jlogo{width:46px;height:46px}
 }
-.jcert-link{display:inline-flex;align-items:center;gap:4px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-family:var(--mono);margin-top:6px;opacity:.75;transition:opacity .2s}
-.jcert-link:hover{opacity:1}
-.jitem{position:relative}
-.jitem::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .4s cubic-bezier(.16,1,.3,1)}
-.jitem:hover::before{transform:scaleY(1)}
-.jitem:hover .jtitle{color:var(--accent)}
-.jtitle{transition:color .25s}
+@media(prefers-reduced-motion:reduce){.jtl .jcard.is-now::before{animation:none}.jcard{transition:none}}
