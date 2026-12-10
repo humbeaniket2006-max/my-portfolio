@@ -143,8 +143,10 @@ export function runPreloader(onDone) {
   let pts = [];
   let drawing = false;
   let armed = false;
+  let succeeded = false; // succeed() runs once, whichever way the intro ends
 
   function armDrawing() {
+    if (succeeded) return;
     armed = true;
     prompt.classList.add('show');
     skip.classList.add('show');
@@ -252,7 +254,11 @@ export function runPreloader(onDone) {
   }
 
   function succeed(x, y) {
-    if (done) return;
+    // The Skip click, Enter/Escape and a drawn loop can all land together
+    // (Enter on the focused Skip button fires keydown and click), so only
+    // the first call counts.
+    if (done || succeeded) return;
+    succeeded = true;
     drawing = false;
     armed = false;
     if (x === undefined) {
@@ -311,7 +317,8 @@ export function runPreloader(onDone) {
     }
   }
 
-  skip.addEventListener('click', () => succeed(innerWidth / 2, innerHeight / 2));
+  // The button is invisible until drawing is armed, so ignore it before then.
+  skip.addEventListener('click', () => { if (armed) succeed(innerWidth / 2, innerHeight / 2); });
   addEventListener('keydown', (e) => {
     if (armed && (e.key === 'Enter' || e.key === 'Escape')) succeed(innerWidth / 2, innerHeight / 2);
   });

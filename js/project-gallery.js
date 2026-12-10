@@ -59,7 +59,9 @@ export function initProjectGallery() {
       card.addEventListener('pointerenter', e => { showLabel(i); placeLabel(e); });
       card.addEventListener('pointermove', placeLabel);
       card.addEventListener('pointerleave', hideLabel);
-      card.addEventListener('focus', () => { if (!flat()) spinTo(i); });
+      // Only keyboard focus spins the ring. A pointer press also focuses the card,
+      // and spinning there would snap a drag back to the card it started on.
+      card.addEventListener('focus', () => { if (!flat() && !dragging) spinTo(i); });
     });
     // Scatter values so zero gravity looks random but stays stable between frames.
     state = items.map((_, i) => ({
