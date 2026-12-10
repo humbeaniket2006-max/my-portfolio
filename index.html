@@ -61,11 +61,23 @@
 <body class="loading">
 <div id="scroll-prog"></div>
 
-<div id="preloader">
+<div id="preloader" role="dialog" aria-label="Intro: draw a zero to enter, or press Enter to skip">
+  <canvas class="pl-ice" id="plice" aria-hidden="true"></canvas>
+  <canvas class="pl-ink" id="plink" aria-hidden="true"></canvas>
   <div class="pl-name">Aniket Humbe</div>
-  <div class="pl-bar-wrap"><div class="pl-bar" id="plbar"></div></div>
-  <div class="pl-pct" id="plpct">0%</div>
-  <div class="pl-wipe" id="plwipe"></div>
+  <div class="pl-prompt" id="plprompt">
+    <svg class="pl-guide" viewBox="0 0 120 150" aria-hidden="true">
+      <ellipse cx="60" cy="75" rx="46" ry="62" fill="none" stroke="rgba(245,242,235,.35)" stroke-width="1.5" stroke-dasharray="4 7"/>
+      <circle class="pl-dot" r="4">
+        <animateMotion dur="2.4s" repeatCount="indefinite" path="M60 13 A46 62 0 1 0 60.01 13"/>
+      </circle>
+    </svg>
+    <div class="pl-label">Draw a zero</div>
+    <div class="pl-hint" id="plhint"></div>
+  </div>
+  <div class="pl-count" id="plcount" aria-hidden="true">99</div>
+  <div class="pl-welcome" id="plwelcome" aria-hidden="true" aria-live="polite" data-text="Welcome in. Here's what I've been building."></div>
+  <button class="pl-skip" id="plskip" type="button">Skip intro</button>
 </div>
 
 <nav id="nav">

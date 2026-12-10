@@ -1,7 +1,53 @@
-#preloader{position:fixed;inset:0;z-index:10000;background:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
-.pl-name{font-family:var(--serif);font-style:italic;font-size:clamp(38px,6vw,72px);font-weight:900;color:var(--bg);letter-spacing:.02em;animation:pfade .5s .15s both}
-.pl-bar-wrap{width:180px;height:1px;background:rgba(245,242,235,.15);margin-top:20px;overflow:hidden;animation:pfade .4s .5s both}
-.pl-bar{height:100%;background:var(--bg);width:0%;transition:width .04s linear}
-.pl-pct{font-family:var(--mono);font-size:10px;color:rgba(245,242,235,.35);letter-spacing:.25em;margin-top:12px;animation:pfade .4s .6s both}
-.pl-wipe{position:absolute;inset:0;background:var(--bg);transform:scaleY(0);transform-origin:bottom}
-@keyframes pfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* Intro gate: countdown over ice, then "draw a zero" to enter */
+#preloader{position:fixed;inset:0;z-index:10000;background:#06150f;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;transition:opacity .7s ease}
+#preloader.pl-gone{opacity:0;pointer-events:none}
+#preloader.pl-nogl{background:radial-gradient(ellipse 90% 70% at 50% 110%,#cfe9de 0%,#3f8a6c 35%,#123d2c 70%,#06150f 100%)}
+
+.pl-ice,.pl-ink{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pl-ink{pointer-events:none}
+
+.pl-name{position:absolute;top:28px;left:32px;font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(18px,2vw,24px);color:rgba(245,242,235,.85);animation:plIn .6s .2s both}
+
+.pl-count{position:absolute;left:28px;bottom:18px;font-family:var(--sans);font-weight:800;font-size:clamp(56px,9vw,128px);line-height:1;color:rgba(245,242,235,.92);letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:opacity .5s ease,transform .5s ease}
+.pl-count.out{opacity:0;transform:translateY(16px)}
+
+.pl-prompt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:18px;pointer-events:none;opacity:0;transition:opacity .6s ease}
+.pl-prompt.show{opacity:1}
+.pl-prompt.drawing{opacity:.18}
+.pl-guide{width:clamp(120px,18vw,180px);height:auto;overflow:visible}
+.pl-guide .pl-dot{fill:#f5f2eb;filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
+.pl-label{font-family:var(--mono);font-size:13px;letter-spacing:.42em;text-transform:uppercase;color:#f5f2eb;padding-left:.42em;text-shadow:0 0 18px rgba(0,0,0,.35)}
+.pl-hint{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,242,235,.6);min-height:1em;transition:opacity .3s}
+
+.pl-skip{position:absolute;right:28px;bottom:26px;font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,242,235,.55);background:none;border:0;border-bottom:1px solid rgba(245,242,235,.25);padding:4px 0;cursor:pointer;opacity:0;transition:opacity .5s,color .2s}
+.pl-skip.show{opacity:1}
+.pl-skip:hover,.pl-skip:focus-visible{color:#f5f2eb;outline:none;border-color:#f5f2eb}
+
+/* welcome line */
+.pl-welcome{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8vw;font-family:var(--serif);font-weight:700;font-size:clamp(30px,5.2vw,76px);line-height:1.12;letter-spacing:-.01em;color:var(--fg);pointer-events:none;visibility:hidden}
+.pl-line{max-width:16ch;margin:0}
+#preloader.pl-welcoming{cursor:default}
+#preloader.pl-welcoming .pl-welcome{visibility:visible}
+#preloader.pl-welcoming .pl-name,#preloader.pl-welcoming .pl-count{display:none}
+.pl-welcome .pl-word{display:inline-block;white-space:pre;opacity:0;animation:plWordDrop .7s cubic-bezier(.22,1,.36,1) both}
+.pl-welcome .pl-word:last-child{font-style:italic;color:var(--accent)}
+@keyframes plWordDrop{
+  from{opacity:0;transform:translateY(-.55em);filter:blur(14px)}
+  60%{opacity:1;filter:blur(2px)}
+  to{opacity:1;transform:none;filter:blur(0)}
+}
+
+#preloader.pl-shake .pl-label{animation:plShake .4s}
+@keyframes plShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes plIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+@media (max-width:600px){
+  .pl-name{top:20px;left:20px}
+  .pl-count{left:18px;bottom:14px}
+  .pl-skip{right:18px;bottom:22px}
+  .pl-label{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pl-guide .pl-dot{display:none}
+  .pl-welcome .pl-word{animation:plIn .5s both}
+}
