@@ -1,0 +1,104 @@
+# Site flow
+
+How the page loads, how the intro film runs, how it hands off to the hero, and what keeps running afterwards.
+
+## Load order
+
+Sections, top to bottom: preloader film (`#preloader`, fixed on top, `body.loading` blocks scrolling), hero (`#hero`), About (`#about`), Work (`#proj-wrapper`), Journey (`#journey`), Skills (`#skills`), Awards (`#awards`), Contact (`#contact`). Marquees follow the hero and Work.
+
+What happens, in order:
+
+1. `index.html` arrives with the critical CSS inlined (variables, base, preloader, hero). The rest (`css/site.min.css`) and Google Fonts load without blocking.
+2. A small boot script right after `#plfilm` picks the video size once (900px or narrower adds `is-m` to `<html>` and uses the `-m` files). If the film should not play it adds `no-intro` and downloads nothing for it. Otherwise it loads the poster and starts the film download.
+3. `js/site.min.js` runs `runPreloader()`. Meanwhile it waits for the stylesheet, then fills the marquees, Journey, Skills, Awards, Contact, project modal and gallery, one idle slice each.
+4. Once the intro has ended and the sections exist, it starts the nav state, hero parallax and sound button, then reveals, About counters and the animation sleeper.
+5. After the page `load` event, when idle: project schema and Google Analytics.
+
+The film is skipped when: it was seen this session (`intro-seen` in sessionStorage), reduced motion is on, data saver is on, or the browser reports a 2g or 3g connection.
+
+## What runPreloader(onDone) does
+
+1. With `no-intro`, it calls `finish()` straight away.
+2. Otherwise it builds the welcome lines and plays the film as soon as 3 seconds are buffered (`BUFFER_AHEAD`).
+3. At 1.5s after navigation it calls `play()` anyway, because iOS does not buffer ahead on its own. If nothing is playing at 2.5s (`START_BY`), it fades to the hero.
+4. While the film plays, `tick()` updates the lines, caption, bars, counter and shade from `film.currentTime`.
+5. Halfway through, it starts loading the hero video and parks it at 1.6s.
+6. If the film stands still for 1.5s (`STALL_MS`), it fades to the hero. Time in a hidden tab does not count.
+7. `leave()` runs once: film end, Skip, Enter, Escape, error or stall.
+8. `finish()` hides the overlay, unloads the film, plays the hero, shows the nav, reveals the title (`#hL1`, `#hL2`, `#hSub`) and calls `onDone`.
+
+## Hand-off to the hero
+
+The film ends on the opening of the hero video. Its last frame is the hero at 1.57s, so `HERO_CUE` is the next frame, 1.6s. This was measured by comparing frames: the edit script aims for 2.0s, but at 2.0s the pose on the TV jumps. Measure again after a rebuild.
+
+- **Framing:** one rule in `css/preloader.css` sets `object-fit`, `object-position` and `scale(1.06)` for the poster, the film and `.h-img`. The wide files use 68%. The square `-m` crops use 61%, which centres the TV.
+- **Brightness:** `.pl-shade` and `.h-overlay` share one gradient. The shade fades in over 1.1s, starting 1.4s before the end.
+- **Swap:** the film holds its last frame until the hero has decoded the frame at 1.6s (at most 1.5s), then the overlay fades out in 0.25s.
+
+Skip, Enter, Escape, errors and stalls start the hero at 0s with a 0.5s fade.
+
+The `-m` files are a 720x720 crop of the 1280x720 originals, starting at x=560. If you change the hero video or its framing, update the film and both crops.
+
+## Overlay lines
+
+From `LINES` in `js/preloader.js`, in film seconds. Each line starts fading 0.5s before its end time.
+
+| Line | Start | End | Picture |
+| --- | --- | --- | --- |
+| Welcome. | 0.6 | 2.6 | Street and sky |
+| I'm Aniket Humbe. | 3.0 | 5.2 | Street and sky |
+| I build the systems businesses run on. | 5.6 | 7.97 | Skyline, into the dissolve to dusk |
+| Come on in. | 8.77 | 11.53 | Dusk, through the window |
+
+The caption shows from 0.5 to 2.6. The letterbox bars slide away at 12.2.
+
+`edit_intro.py` works out the same times and writes them to `cues.json` when it rebuilds the film from `source/veo-source.mp4`. After a rebuild, compare that file with `LINES`, `CUES`, `HERO_CUE` and `FILM_LENGTH`.
+
+## Animation loops
+
+| Loop | Starts when | Stops when |
+| --- | --- | --- |
+| Film overlay, `preloader.js` | Film starts playing | Intro ends |
+| Hero parallax, `hero-parallax.js` | Pointer moves over the hero (mouse only) | Layers settle, or hero leaves the screen |
+| Work gallery, `project-gallery.js` | Stage is on screen or is used (mouse only) | Off screen, tab hidden, or at rest about 9s after the last input |
+| Tool tilt, `tool-tilt.js` | Pointer enters a tool tile | Tile settles |
+| About counters, `about-stats.js` | Tiles come into view, once | Count finishes |
+| Nav and progress bar, `nav.js` | Scroll, one frame at a time | Same frame |
+
+CSS animations (marquees, Journey pulse, italic drift, scroll hints, sound bars) pause when their section is off screen or the tab is hidden (`js/sleep.js`). The hero video pauses off screen.
+
+## Scroll and pointer listeners
+
+| Where | Event | Work done |
+| --- | --- | --- |
+| `nav.js` | window scroll, passive | Queues one frame: nav background and progress bar |
+| `project-gallery.js` | window scroll, passive | Clears the cached stage position |
+| `project-gallery.js` | window pointermove | Returns at once unless dragging |
+| `project-gallery.js` | stage pointermove and pointerdown, card pointermove | Tilt, drag and label |
+| `hero-parallax.js` | hero pointermove, passive, mouse only | Sets the target |
+| `tool-tilt.js` | tile pointermove | Sets the target |
+
+## Backdrop filters
+
+One: `.proj-modal`, only while a project is open and only with a mouse. Touch screens get a darker flat background. Nothing over a video uses one.
+
+## Assets by section
+
+| Section | Files | Size |
+| --- | --- | --- |
+| All | `site.min.js`, `site.min.css` | 34KB and 9KB gzipped |
+| All | Google Fonts: Anton, DM Mono, Playfair Display, Syne | see PERF.md |
+| Intro, phone | `intro-film-m.mp4`, poster | 1.08MB, 22KB |
+| Intro, desktop | `intro-film.mp4`, poster | 2.95MB, 36KB |
+| Hero, phone | `hero-ivb-m.mp4`, poster | 1.49MB, 14KB |
+| Hero, desktop | `hero-ivb.mp4`, poster | 2.79MB, 26KB |
+| Nav | `logo.webp`, `logo-black.webp` | 2KB each |
+| Work | `me-cutout-480.webp` or `me-cutout.webp` | 31KB or 72KB |
+| Work | 24 posters, 480px or 720px wide, lazy | 640KB or 1MB for all 24 |
+| Project modal | One poster, 720px or 960px, when opened | about 40 to 60KB |
+| Journey | `logos/inhaus.webp` | 8KB |
+| About, Skills, Awards, Contact | No images, inline SVG only | 0 |
+
+## Checking a single moment
+
+Open `/?introtest` and run `__intro.seek(7.3)` in the console. Use a server that supports range requests, such as `npx http-server`.

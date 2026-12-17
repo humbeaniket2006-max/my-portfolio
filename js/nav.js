@@ -4,6 +4,7 @@ export function initMobileNav() {
 
   function setOpen(open) {
     menu.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
   }
 
@@ -14,13 +15,21 @@ export function initMobileNav() {
 export function initNavScrollState() {
   const nav = document.getElementById('nav');
   const progress = document.getElementById('scroll-prog');
+  let max = 0, raf = 0, scrolled = null;
+
+  // Page height is measured when it changes, not on every scroll event.
+  const measure = () => { max = document.body.scrollHeight - innerHeight; queue(); };
 
   function update() {
-    nav.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.75);
-    const max = document.body.scrollHeight - window.innerHeight;
-    progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
+    raf = 0;
+    const y = scrollY;
+    const past = y > innerHeight * 0.75;
+    if (past !== scrolled) { scrolled = past; nav.classList.toggle('scrolled', past); }
+    progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max).toFixed(4) : 0})`;
   }
+  function queue() { if (!raf) raf = requestAnimationFrame(update); }
 
-  window.addEventListener('scroll', update, { passive: true });
-  update();
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', measure, { passive: true });
+  new ResizeObserver(measure).observe(document.body);
 }

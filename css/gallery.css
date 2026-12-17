@@ -93,3 +93,11 @@
   #proj-wrapper .filter-bar{padding:0 20px;gap:18px}
 }
 .zg-flat .zg-toggle{display:none}
+
+/* small copies on phones; blur is stepped in js/project-gallery.js */
+.zg-core{will-change:transform}
+.zg-flat .zg-core,.zg-flat .zg-card,.zg-flat .zg-orbit{will-change:auto}
+@media(pointer:coarse){
+  #proj-wrapper .filter-btn{min-height:44px;min-width:44px}
+  #proj-wrapper .filter-bar{column-gap:18px;row-gap:0}
+}

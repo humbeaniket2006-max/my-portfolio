@@ -31,8 +31,9 @@ function modalVisual(project) {
   }
   const poster = posterOf(project);
   if (poster) {
-    const fallback = project.image ? ` onerror="this.onerror=null;this.src='${esc(project.image)}'"` : '';
-    return `<img src="${esc(poster)}" alt="${esc(project.title)} poster"${fallback}>`;
+    const fallback = project.image ? ` onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${esc(project.image)}'"` : '';
+    const set = project.thumb ? '' : ` srcset="${esc(poster.replace('.webp', '-720.webp'))} 720w, ${esc(poster)} 960w" sizes="(max-width:980px) 94vw, 980px"`;
+    return `<img src="${esc(poster)}"${set} width="960" height="540" decoding="async" alt="${esc(project.title)} poster"${fallback}>`;
   }
   return placeholder(project, projects.indexOf(project));
 }

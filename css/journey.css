@@ -18,8 +18,10 @@
 .jtl{position:relative;list-style:none;display:grid;gap:26px;padding-left:34px}
 .jtl::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(#141210 0 8px,transparent 8px 14px)}
 .jtl .jcard::before{content:'';position:absolute;left:-32px;top:28px;width:16px;height:16px;border:2.5px solid #141210;border-radius:50%;background:var(--bg)}
-.jtl .jcard.is-now::before{background:#1d8a42;box-shadow:0 0 0 0 rgba(29,138,66,.5);animation:jPulse 2s ease-out infinite}
-@keyframes jPulse{0%{box-shadow:0 0 0 0 rgba(29,138,66,.5)}100%{box-shadow:0 0 0 12px rgba(29,138,66,0)}}
+.jtl .jcard.is-now::before{background:#1d8a42}
+/* pulse ring: transform and opacity only, so it never repaints */
+.jtl .jcard.is-now::after{content:'';position:absolute;left:-32px;top:28px;width:16px;height:16px;border-radius:50%;background:rgba(29,138,66,.5);pointer-events:none;animation:jPulse 2s ease-out infinite}
+@keyframes jPulse{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(2.5)}}
 
 .jcard{position:relative;display:grid;grid-template-columns:1fr;gap:16px;padding:20px 22px;background:#fff;border:2px solid #141210;border-radius:16px;box-shadow:6px 6px 0 var(--sh,#141210);transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
 .jcard.has-logo{grid-template-columns:54px 1fr}
@@ -57,8 +59,10 @@
   .jrn-h2{font-size:clamp(30px,10vw,50px)}
   .jtl{padding-left:26px}
   .jtl::before{left:6px}
-  .jtl .jcard::before{left:-27px;width:14px;height:14px}
+  .jtl .jcard::before,.jtl .jcard.is-now::after{left:-27px;width:14px;height:14px}
   .jcard,.jcard.has-logo{grid-template-columns:1fr;padding:18px}
   .jcard.has-logo .jlogo{width:46px;height:46px}
 }
-@media(prefers-reduced-motion:reduce){.jtl .jcard.is-now::before{animation:none}.jcard{transition:none}}
+@media(prefers-reduced-motion:reduce){.jtl .jcard.is-now::after{display:none}.jcard{transition:none}}
+
+@media(pointer:coarse){.jcert-link{min-height:44px;padding:6px 16px}}
