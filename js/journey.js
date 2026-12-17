@@ -4,7 +4,7 @@ function renderLogo(logo) {
   if (!logo) return '';
   const style = `style="background:${logo.bg || 'var(--card)'}${logo.fg ? `;color:${logo.fg}` : ''}"`;
   if (logo.svg) return `<span class="jlogo" ${style}>${logo.svg}</span>`;
-  if (logo.src) return `<span class="jlogo" ${style}><img src="${logo.src}" alt="" loading="lazy"></span>`;
+  if (logo.src) return `<span class="jlogo" ${style}><img src="${logo.src}" alt="" width="128" height="128" loading="lazy" decoding="async"></span>`;
   const size = logo.mono.length > 2 ? ' jlogo-sm' : '';
   return `<span class="jlogo jlogo-mono${size}" ${style} aria-hidden="true">${logo.mono}</span>`;
 }
