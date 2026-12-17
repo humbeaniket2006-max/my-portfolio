@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "record": "node record.mjs",
+    "finish": "node finish.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}
