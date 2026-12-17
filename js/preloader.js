@@ -34,7 +34,7 @@ export function runPreloader(onDone) {
   const shade = document.getElementById('plshade');
   const testMode = /[?&]introtest\b/.test(location.search);
 
-  let done = false, leaving = false, raf = 0, started = false;
+  let done = false, leaving = false, raf = 0, started = false, asked = false;
   let hero = null, lastT = -1, movedAt = 0;
 
   // The boot script has already decided: seen this session, reduced motion,
@@ -65,7 +65,6 @@ export function runPreloader(onDone) {
     if (film.readyState >= 4 || (film.readyState >= 3 && ahead >= BUFFER_AHEAD)) play();
   }
 
-  let asked = false;
   function play() {
     if (asked || leaving) return;
     asked = true;

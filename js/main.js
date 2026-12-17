@@ -42,7 +42,10 @@ const ready = styled.then(() => new Promise(resolve => {
 }));
 
 // Open the site once the intro is over and the sections exist.
-const opened = new Promise(resolve => runPreloader(resolve));
+const opened = new Promise(resolve => {
+  // If the intro ever breaks, its timers still open the page, so carry on regardless.
+  try { runPreloader(resolve); } catch (e) { console.error(e); setTimeout(resolve, 3000); }
+});
 
 Promise.all([ready, opened]).then(() => {
   initNavScrollState();
