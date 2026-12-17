@@ -3,14 +3,14 @@
 .cr{overflow:hidden;display:block}
 .ci{display:block;transform:translateY(110%);transition:transform 1.05s cubic-bezier(.16,1,.3,1)}
 .ci.in{transform:translateY(0)}
-#scroll-prog{position:fixed;top:0;left:0;width:0%;height:2px;background:linear-gradient(to right,var(--accent),var(--fg));z-index:9999;pointer-events:none;transition:width .1s linear}
+#scroll-prog{position:fixed;top:0;left:0;width:100%;height:2px;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(to right,var(--accent),var(--fg));z-index:9999;pointer-events:none}
 .sec-reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
 .sec-reveal.in{opacity:1;transform:none}
 .sec-reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
 .sec-reveal-left.in{opacity:1;transform:none}
 .sec-reveal-right{opacity:0;transform:translateX(40px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
 .sec-reveal-right.in{opacity:1;transform:none}
-.text-motion{opacity:0;transform:translateY(18px) rotateX(7deg);filter:blur(7px);transform-origin:left bottom;transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1),filter .85s ease;transition-delay:var(--tm-delay,0ms);will-change:opacity,transform,filter}
+.text-motion{opacity:0;transform:translateY(18px) rotateX(7deg);filter:blur(7px);transform-origin:left bottom;transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1),filter .85s ease;transition-delay:var(--tm-delay,0ms)}
 .text-motion.in{opacity:1;transform:none;filter:blur(0)}
 .motion-headline.in em{display:inline-block;animation:softItalicDrift 5.8s ease-in-out infinite}
 .text-group-motion{transition:transform .35s cubic-bezier(.16,1,.3,1)}
@@ -27,3 +27,5 @@
   .text-motion,.text-group-motion{transition:none}
   .motion-headline.in em{animation:none}
 }
+/* Blurring text as it arrives costs phones a repaint per frame; fade and slide only. */
+@media(pointer:coarse){.text-motion{filter:none;transition-property:opacity,transform}}

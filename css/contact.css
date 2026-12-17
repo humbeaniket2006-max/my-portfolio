@@ -25,3 +25,9 @@ footer span{font-size:9px;color:rgba(245,242,235,.22);letter-spacing:.12em;font-
 }
 .ct-cv-btn{transition:all .3s cubic-bezier(.34,1.56,.64,1)}
 .ct-socials a{overflow:hidden;position:relative}
+
+@media(pointer:coarse){
+  .ct-email,.ct-socials a,.ct-cv-btn{display:inline-flex;align-items:center;min-height:44px}
+  .ct-socials a{min-width:44px}
+}
+@media(max-width:900px){footer{padding-bottom:max(14px,env(safe-area-inset-bottom))}}

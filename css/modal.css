@@ -51,7 +51,7 @@ body.proj-modal-lock{overflow:hidden}
 .pm-flow li:last-child::before{color:rgba(243,231,215,.7)}
 
 .pm-nav{display:flex;justify-content:space-between;gap:12px;margin:40px -40px 0;padding:18px 40px;border-top:2px solid var(--p-ink);background:var(--bg2)}
-.pm-nav button{display:flex;flex-direction:column;gap:4px;max-width:46%;padding:0;border:0;background:none;cursor:pointer;text-align:left;color:var(--fg)}
+.pm-nav button{min-height:44px;display:flex;flex-direction:column;gap:4px;max-width:46%;padding:0;border:0;background:none;cursor:pointer;text-align:left;color:var(--fg)}
 .pm-nav button:last-child{text-align:right;align-items:flex-end}
 .pm-nav small{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted2)}
 .pm-nav strong{font:900 17px/1.2 var(--serif);transition:color .2s}
@@ -60,7 +60,7 @@ body.proj-modal-lock{overflow:hidden}
 @media(max-width:900px){
   .proj-modal{padding:12px 10px 36px}
   .proj-modal-card{border-radius:18px;box-shadow:7px 7px 0 var(--p-ink)}
-  .proj-modal-close{right:10px;top:10px;width:40px;height:40px;font-size:22px}
+  .proj-modal-close{right:10px;top:10px;width:44px;height:44px;font-size:22px}
   .pm-body{padding:24px 20px 0}
   .pm-top{grid-template-columns:1fr;gap:20px}
   .pm-outcome{font-size:16px}
@@ -73,3 +73,5 @@ body.proj-modal-lock{overflow:hidden}
   .pm-nav strong{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.proj-modal-card{animation:none}}
+
+@media(pointer:coarse){.proj-modal{backdrop-filter:none;background:rgba(20,18,16,.86)}}

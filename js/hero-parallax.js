@@ -1,51 +1,50 @@
-import { lerp } from './helpers.js';
+import { lerp, prefersReducedMotion } from './helpers.js';
 
+// Mouse parallax on the hero layers. Runs only with a real pointer, only while
+// the hero is on screen, and the loop stops once everything has settled.
 export function initHeroParallax() {
   const hero = document.getElementById('hero');
   const video = document.getElementById('hImg');
-  const tags = document.getElementById('hLayer1');
-  const title = document.getElementById('hLayer2');
-  const bottom = document.getElementById('hLayer3');
+  pauseOffscreen(hero, video);
 
-  let heroWidth = hero.offsetWidth;
-  let heroHeight = hero.offsetHeight;
-  let targetX = 0, targetY = 0;
-  const tagsPos = [0, 0], titlePos = [0, 0], bottomPos = [0, 0], videoPos = [0, 0];
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches || prefersReducedMotion()) return;
 
-  window.addEventListener('resize', () => {
-    heroWidth = hero.offsetWidth;
-    heroHeight = hero.offsetHeight;
-  });
+  // [element, x reach, y reach, ease, prefix]
+  const layers = [
+    [document.getElementById('hLayer1'), 8, 5, .055, ''],
+    [document.getElementById('hLayer2'), 18, 12, .065, ''],
+    [document.getElementById('hLayer3'), 10, 7, .06, ''],
+    [video, -12, -8, .05, 'scale(1.06) '],
+  ].map(([el, rx, ry, ease, prefix]) => ({ el, rx, ry, ease, prefix, x: 0, y: 0 }));
 
-  document.addEventListener('mousemove', e => {
-    if (window.scrollY > heroHeight) return;
-    targetX = (e.clientX / heroWidth - 0.5) * 2;
-    targetY = (e.clientY / heroHeight - 0.5) * 2;
-  });
-
-  hero.addEventListener('mouseleave', () => {
-    targetX = 0;
-    targetY = 0;
-  });
-
-  function ease(pos, x, y, ease) {
-    pos[0] = lerp(pos[0], x, ease);
-    pos[1] = lerp(pos[1], y, ease);
-  }
+  let targetX = 0, targetY = 0, raf = 0, visible = true;
 
   function frame() {
-    if (window.scrollY <= heroHeight) {
-      ease(tagsPos, targetX * 8, targetY * 5, .055);
-      ease(titlePos, targetX * 18, targetY * 12, .065);
-      ease(bottomPos, targetX * 10, targetY * 7, .06);
-      ease(videoPos, targetX * -12, targetY * -8, .05);
-      tags.style.transform = `translate(${tagsPos[0]}px,${tagsPos[1]}px)`;
-      title.style.transform = `translate(${titlePos[0]}px,${titlePos[1]}px)`;
-      bottom.style.transform = `translate(${bottomPos[0]}px,${bottomPos[1]}px)`;
-      video.style.transform = `scale(1.06) translate(${videoPos[0]}px,${videoPos[1]}px)`;
-    }
-    requestAnimationFrame(frame);
+    let moving = false;
+    layers.forEach(l => {
+      const tx = targetX * l.rx, ty = targetY * l.ry;
+      l.x = lerp(l.x, tx, l.ease);
+      l.y = lerp(l.y, ty, l.ease);
+      if (Math.abs(l.x - tx) + Math.abs(l.y - ty) > .05) moving = true; else { l.x = tx; l.y = ty; }
+      l.el.style.transform = `${l.prefix}translate(${l.x.toFixed(2)}px,${l.y.toFixed(2)}px)`;
+    });
+    raf = moving && visible ? requestAnimationFrame(frame) : 0;
   }
+  const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
 
-  frame();
+  hero.addEventListener('pointermove', e => {
+    targetX = (e.clientX / innerWidth - 0.5) * 2;
+    targetY = (e.clientY / innerHeight - 0.5) * 2;
+    kick();
+  }, { passive: true });
+  hero.addEventListener('pointerleave', () => { targetX = 0; targetY = 0; kick(); });
+
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; kick(); }).observe(hero);
+}
+
+// The background video only decodes while someone can see it.
+function pauseOffscreen(hero, video) {
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) { const p = video.play(); if (p && p.catch) p.catch(() => {}); } else video.pause();
+  }).observe(hero);
 }

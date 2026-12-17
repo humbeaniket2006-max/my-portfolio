@@ -1,6 +1,6 @@
-#hero{position:relative;height:100vh;overflow:hidden}
-.h-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;will-change:transform}
-.h-overlay{position:absolute;inset:0;background:linear-gradient(160deg,rgba(15,14,11,.22) 0%,rgba(15,14,11,.08) 35%,rgba(15,14,11,.48) 70%,rgba(15,14,11,.86) 100%)}
+#hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#171410}
+/* Framing (object-position, scale) is shared with the film: see css/preloader.css */
+.h-img{position:absolute;inset:0;width:100%;height:100%}
 .h-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 52px 60px}
 .h-top-row{position:absolute;top:0;left:0;right:0;padding:100px 52px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
 .h-tag-left{display:flex;flex-direction:column;gap:5px}
@@ -18,38 +18,35 @@
 .h-bot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:36px;will-change:transform}
 .h-desc{font-size:12px;line-height:1.85;color:rgba(255,255,255,.78);max-width:280px;font-family:var(--mono);font-weight:400;text-shadow:0 1px 12px rgba(0,0,0,.45)}
 .h-actions{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
-.h-btn{display:inline-flex;align-items:center;gap:9px;padding:12px 24px;border:1px solid rgba(255,255,255,.22);border-radius:100px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.9);backdrop-filter:blur(8px);background:rgba(255,255,255,.06);transition:background .3s,border-color .3s,color .3s,transform .25s}
-.h-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.04)}
-.scroll-cue{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.62);display:flex;align-items:center;gap:10px;font-family:var(--mono);text-shadow:0 1px 10px rgba(0,0,0,.35)}
-.scroll-cue::before{content:'';width:32px;height:1px;background:currentColor;animation:sl 2.2s ease-in-out infinite}
-@keyframes sl{0%,100%{opacity:.25;transform:scaleX(.4);transform-origin:right}50%{opacity:1;transform:scaleX(1);transform-origin:right}}
-.scroll-ind{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;opacity:0;animation:siIn .8s 2.4s forwards}
-.scroll-ind span{font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.58);font-family:var(--mono);text-shadow:0 1px 10px rgba(0,0,0,.35)}
-.scroll-ind-line{width:1px;height:38px;background:linear-gradient(to bottom,rgba(255,255,255,.4),transparent);animation:sdrop 2s 2.6s infinite}
-@keyframes siIn{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%)}}
-@keyframes sdrop{0%,100%{opacity:.3;transform:scaleY(.45);transform-origin:top}50%{opacity:1;transform:scaleY(1);transform-origin:top}}
-@media(max-width:900px){
-  .h-content{padding:0 22px 44px}
-  .h-top-row{padding:90px 22px 0}
-  .h-bot{flex-direction:column;align-items:flex-start;gap:18px}
-}
-@media(max-width:480px){
-  .h-title{font-size:clamp(48px,14vw,80px)}
-}
-.h-btn{transition:all .3s cubic-bezier(.34,1.56,.64,1)}
-.scroll-ind-line{animation:sdrop 2s 2.6s infinite}
+.h-btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:12px 24px;border:1px solid rgba(255,255,255,.22);border-radius:100px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.9);background:rgba(30,28,24,.55);transition:background .3s,border-color .3s,color .3s,transform .25s}
 .h-location{margin-top:6px;display:block}
-/* Hero background is the IVB lounge with the intro video on the wall TV (right side).
-   Keep the TV in frame when narrow screens crop the 16:9 video. */
-.h-img{object-position:68% center}
-@media(max-width:900px){.h-img{object-position:80% center}}
 .h-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .h-sound{cursor:pointer;font:inherit;font-family:var(--mono);font-size:10px}
-.h-eq{display:inline-flex;align-items:flex-end;gap:2px;height:11px}
-.h-eq i{display:block;width:2px;height:4px;background:currentColor;border-radius:1px}
-.h-sound[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
-.h-sound[aria-pressed="true"] .h-eq i{animation:hEq .9s ease-in-out infinite}
-.h-sound[aria-pressed="true"] .h-eq i:nth-child(2){animation-delay:.2s}
-.h-sound[aria-pressed="true"] .h-eq i:nth-child(3){animation-delay:.4s}
-@keyframes hEq{0%,100%{height:3px}50%{height:11px}}
-@media(max-width:600px){.h-btns{justify-content:flex-start}}
+
+/* Phones: the TV sits in the upper half, so the copy stays below it */
+@media(max-width:900px){
+  .h-content{padding:0 max(22px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+  .h-top-row{padding:calc(76px + env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left))}
+  .h-bot{flex-direction:column;align-items:flex-start;margin-top:18px;gap:12px}
+  .h-actions{align-items:flex-start;gap:10px}
+  .h-sub{margin-top:12px}
+}
+@media(max-width:600px){
+  .h-title{font-size:clamp(46px,15vw,72px)}
+  .h-sub{font-size:10px;letter-spacing:.08em;line-height:1.5}
+  .h-btn{padding:10px 15px;letter-spacing:.08em;gap:7px}
+  .h-btns{flex-wrap:nowrap;justify-content:flex-start;gap:8px}
+}
+@media(max-width:340px){.h-btn{padding:10px 11px;letter-spacing:.02em;white-space:nowrap}}
+/* Landscape phones: compact, TV on the right, copy bottom left */
+@media(max-height:500px){
+  .h-top-row,.h-desc{display:none}
+  .h-title{font-size:clamp(34px,13vh,54px)}
+  .h-content{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  .h-sub{margin-top:8px;font-size:9.5px}
+  .h-bot{margin-top:12px}
+}
+
+/* Held in place until site.min.css arrives with the rest of their styles */
+#nav{position:fixed;opacity:0}
+.scroll-ind{opacity:0}
