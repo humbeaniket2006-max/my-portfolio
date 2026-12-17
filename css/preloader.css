@@ -1,51 +1,67 @@
-/* Intro gate: countdown over ice, then "draw a zero" to enter */
-#preloader{position:fixed;inset:0;z-index:10000;background:#06150f;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;transition:opacity .7s ease}
+/* Intro film: NYC street -> sky -> skyline -> dusk dive through a window into
+   the IVB lounge. The last frame is the hero video itself, framed exactly like
+   #hImg, so the hand-off has no visible cut. Inlined in index.html by the build. */
+#preloader{position:fixed;inset:0 0 auto;height:100vh;height:100svh;z-index:10000;contain:strict;width:100%;background:#0b0906;overflow:hidden;user-select:none;-webkit-user-select:none;transition:opacity .5s ease}
+.no-intro #preloader{display:none}
 #preloader.pl-gone{opacity:0;pointer-events:none}
-#preloader.pl-nogl{background:radial-gradient(ellipse 90% 70% at 50% 110%,#cfe9de 0%,#3f8a6c 35%,#123d2c 70%,#06150f 100%)}
+#preloader.pl-handoff{transition:opacity .25s linear}
 
-.pl-ice,.pl-ink{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pl-ink{pointer-events:none}
+/* Film, its poster and the hero share one framing (see .h-img in hero.css) */
+.pl-poster,.pl-film{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pl-poster img,.pl-film,.h-img{object-fit:cover;object-position:68% 50%;transform:scale(1.06)}
+.is-m .pl-poster img,.is-m .pl-film,.is-m .h-img{object-position:61% 50%}
+.pl-poster img{width:100%;height:100%;display:block}
+.pl-film{opacity:0;transition:opacity .3s}
+.pl-film.on{opacity:1}
 
-.pl-name{position:absolute;top:28px;left:32px;font-family:var(--serif);font-style:italic;font-weight:900;font-size:clamp(18px,2vw,24px);color:rgba(245,242,235,.85);animation:plIn .6s .2s both}
+/* Same gradient as .h-overlay, faded in over the last second of the film */
+.pl-shade,.h-overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(15,14,11,.22) 0%,rgba(15,14,11,.08) 35%,rgba(15,14,11,.48) 70%,rgba(15,14,11,.86) 100%)}
+.pl-shade{opacity:0}
 
-.pl-count{position:absolute;left:28px;bottom:18px;font-family:var(--sans);font-weight:800;font-size:clamp(56px,9vw,128px);line-height:1;color:rgba(245,242,235,.92);letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:opacity .5s ease,transform .5s ease}
+/* Letterbox bars */
+.pl-bar{position:absolute;left:0;right:0;height:9vh;background:#000;z-index:2;transition:transform .9s cubic-bezier(.7,0,.3,1)}
+.pl-bar-t{top:0}
+.pl-bar-b{bottom:0}
+.pl-bars-off .pl-bar-t{transform:translateY(-100%)}
+.pl-bars-off .pl-bar-b{transform:translateY(100%)}
+
+.pl-name,.pl-count,.pl-cap,.pl-line,.pl-skip{position:absolute;z-index:3;color:#f5f2eb}
+.pl-name{top:calc(4.5vh - .6em);left:32px;font:italic 900 clamp(16px,1.8vw,22px)/1.3 var(--serif);opacity:.85}
+.pl-count{contain:layout style;left:28px;bottom:calc(9vh + 14px);font:800 clamp(48px,7vw,104px)/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-shadow:0 2px 24px rgba(0,0,0,.35);transition:opacity .5s,transform .5s}
 .pl-count.out{opacity:0;transform:translateY(16px)}
+.pl-cap{left:50%;bottom:calc(4.5vh - .5em);transform:translateX(-50%);margin:0;font:11px var(--mono);letter-spacing:.36em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .6s}
+.pl-cap.show{opacity:.8}
 
-.pl-prompt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:18px;pointer-events:none;opacity:0;transition:opacity .6s ease}
-.pl-prompt.show{opacity:1}
-.pl-prompt.drawing{opacity:.18}
-.pl-guide{width:clamp(120px,18vw,180px);height:auto;overflow:visible}
-.pl-guide .pl-dot{fill:#f5f2eb;filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
-.pl-label{font-family:var(--mono);font-size:13px;letter-spacing:.42em;text-transform:uppercase;color:#f5f2eb;padding-left:.42em;text-shadow:0 0 18px rgba(0,0,0,.35)}
-.pl-hint{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,242,235,.6);min-height:1em;transition:opacity .3s}
-
-.pl-skip{position:absolute;right:28px;bottom:26px;font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,242,235,.55);background:none;border:0;border-bottom:1px solid rgba(245,242,235,.25);padding:4px 0;cursor:pointer;opacity:0;transition:opacity .5s,color .2s}
-.pl-skip.show{opacity:1}
-.pl-skip:hover,.pl-skip:focus-visible{color:#f5f2eb;outline:none;border-color:#f5f2eb}
-
-/* welcome line on the draw screen, above the zero guide */
-.pl-hello{margin:0 0 6px;max-width:min(18ch,86vw);text-align:center;font-family:var(--serif);font-weight:700;font-size:clamp(26px,3.6vw,52px);line-height:1.12;letter-spacing:-.01em;color:#f5f2eb;text-shadow:0 2px 24px rgba(0,0,0,.35)}
-.pl-hello .pl-word{display:inline-block;white-space:pre;opacity:0}
-.pl-hello .pl-word:last-child{font-style:italic;color:#bfe6cf}
-.pl-prompt.show .pl-hello .pl-word{animation:plWordDrop .7s cubic-bezier(.22,1,.36,1) both}
-@keyframes plWordDrop{
-  from{opacity:0;transform:translateY(-.55em);filter:blur(14px)}
-  60%{opacity:1;filter:blur(2px)}
-  to{opacity:1;transform:none;filter:blur(0)}
+/* Welcome lines, timed to the film (see LINES in js/preloader.js) */
+.pl-line{left:50%;top:47%;transform:translate(-50%,-50%);margin:0;width:max-content;max-width:min(22ch,88vw);text-align:center;text-wrap:balance;font:700 clamp(30px,5.4vw,84px)/1.1 var(--serif);letter-spacing:-.01em;text-shadow:0 2px 28px rgba(0,0,0,.5);pointer-events:none;transition:opacity .55s}
+.pl-line.small{font-size:clamp(22px,3.1vw,48px);max-width:min(24ch,88vw)}
+.pl-line.em{font-style:italic;color:#ffdeb2}
+.pl-line.out{opacity:0}
+.pl-word{display:inline-block;white-space:pre;opacity:0}
+.pl-line.show .pl-word{animation:plWordDrop .8s cubic-bezier(.22,1,.36,1) both}
+@keyframes plWordDrop{from{opacity:0;transform:translateY(-.45em)}to{opacity:1;transform:none}}
+@media(pointer:fine){
+  .pl-line{transition:opacity .55s,filter .55s}
+  .pl-line.out{filter:blur(8px)}
+  .pl-line.show .pl-word{animation-name:plWordBlur}
+  @keyframes plWordBlur{from{opacity:0;transform:translateY(-.45em);filter:blur(12px)}60%{opacity:1;filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
 }
-@media (max-width:600px){.pl-hello{font-size:clamp(22px,7vw,32px)}}
-@media (prefers-reduced-motion:reduce){.pl-prompt.show .pl-hello .pl-word{animation:plIn .5s both}}
 
-#preloader.pl-shake .pl-label{animation:plShake .4s}
-@keyframes plShake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-@keyframes plIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pl-skip{right:max(28px,env(safe-area-inset-right));bottom:calc(4.5vh - 22px);min-height:44px;font:10px var(--mono);letter-spacing:.28em;text-transform:uppercase;opacity:.7;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(245,242,235,.35);text-underline-offset:6px}
+.pl-skip:hover,.pl-skip:focus-visible{opacity:1;outline:none;text-decoration-color:currentColor}
 
-@media (max-width:600px){
-  .pl-name{top:20px;left:20px}
-  .pl-count{left:18px;bottom:14px}
-  .pl-skip{right:18px;bottom:22px}
-  .pl-label{font-size:11px}
+@media(max-width:600px){
+  .pl-name{left:20px}
+  .pl-count{left:18px}
+  .pl-skip{right:18px}
+  .pl-cap{left:18px;transform:none;font-size:9px;letter-spacing:.22em}
+  .pl-line{font-size:clamp(28px,9vw,40px)}
+  .pl-line.small{font-size:clamp(20px,6vw,28px)}
 }
-@media (prefers-reduced-motion:reduce){
-  .pl-guide .pl-dot{display:none}
+@media(max-height:500px){
+  #preloader{--in:max(28px,env(safe-area-inset-left))}
+  .pl-name{top:6px;left:var(--in)}
+  .pl-count{left:var(--in);font-size:44px}
+  .pl-skip{bottom:0}
+  .pl-cap{bottom:10px}
 }

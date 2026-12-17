@@ -7,3 +7,8 @@ build/
 .env.*
 *.log
 __pycache__/
+tools/intro-film/source/
+tools/intro-film/fonts/
+tools/showcase/node_modules/
+tools/showcase/frames/
+/showcase/
