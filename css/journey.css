@@ -2,11 +2,6 @@
 .jrn-hdr{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:60px}
 .jrn-h2{font-family:var(--serif);font-size:clamp(40px,6vw,78px);font-weight:900;line-height:.93;color:var(--fg)}
 .jrn-h2 em{font-style:italic;color:var(--muted2)}
-.jrn-chips{display:flex;gap:8px;flex-wrap:wrap}
-.jrn-chips span{padding:8px 13px;border:2px solid #141210;border-radius:8px;font:700 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.jrn-chips .c-ink{background:#141210;color:#f3e7d7;transform:rotate(-2deg)}
-.jrn-chips .c-red{background:#e8344a;color:#f3e7d7;transform:rotate(1.5deg)}
-.jrn-chips .c-green{background:#1d8a42;color:#f3e7d7;transform:rotate(-1deg)}
 
 .jrn-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:start}
 .jcol-lbl{display:flex;align-items:baseline;gap:10px;margin-bottom:26px;font:700 11px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--fg)}
