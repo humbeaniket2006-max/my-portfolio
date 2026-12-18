@@ -37,6 +37,9 @@
 .pl-line.small{font-size:clamp(22px,3.1vw,48px);max-width:min(24ch,88vw)}
 .pl-line.em{font-style:italic;color:#ffdeb2}
 .pl-line.out{opacity:0}
+/* soft dark glow behind each line, so pale text reads on the bright beach shot */
+.pl-line::before{content:'';position:absolute;z-index:-1;inset:-1em -1.5em;background:radial-gradient(closest-side,rgba(15,14,11,.66),rgba(15,14,11,.5) 45%,transparent);opacity:0;transition:opacity .6s}
+.pl-line.show::before{opacity:1}
 .pl-word{display:inline-block;white-space:pre;opacity:0}
 .pl-line.show .pl-word{animation:plWordDrop .8s cubic-bezier(.22,1,.36,1) both}
 @keyframes plWordDrop{from{opacity:0;transform:translateY(-.45em)}to{opacity:1;transform:none}}
