@@ -1,5 +1,5 @@
-// The six projects shown first in the Work section (featured: 1 to 6 in data/projects.js),
-// and the button that opens the full zero-gravity gallery below them.
+// The six projects shown first in the Work section (featured: 1 to 6 in data/projects.js).
+// The zero-gravity gallery with every project follows below them.
 import { projects } from '../data/projects.js';
 import { openProject } from './project-modal.js';
 import { esc } from './helpers.js';
@@ -19,15 +19,4 @@ export function initFeatured() {
   const grid = document.getElementById('fpGrid');
   grid.innerHTML = six.map(card).join('');
   grid.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => openProject(six[i], six)));
-
-  const more = document.getElementById('fpMore');
-  const all = document.getElementById('allWork');
-  const label = () => { more.textContent = all.hidden ? `See all ${projects.length} projects` : 'Hide the full gallery'; };
-  label();
-  more.addEventListener('click', () => {
-    all.hidden = !all.hidden;
-    more.setAttribute('aria-expanded', String(!all.hidden));
-    label();
-    if (!all.hidden) document.getElementById('projects-title').focus();
-  });
 }

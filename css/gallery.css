@@ -20,31 +20,21 @@
 .zg-stage.drag{cursor:grabbing}
 .zg-stage:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
 
-/* grid room: back wall plus a floor in perspective, fading at the edges */
-.zg-room{position:absolute;inset:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse 70% 60% at 50% 45%,transparent 40%,rgb(var(--paper-rgb)/.95) 100%),
-    linear-gradient(rgb(var(--ink-rgb)/.07) 1px,transparent 1px) 0 0/80px 80px,
-    linear-gradient(90deg,rgb(var(--ink-rgb)/.07) 1px,transparent 1px) 0 0/80px 80px}
-.zg-room::after{content:'';position:absolute;left:-50%;right:-50%;bottom:-38%;height:70%;
-  background:
-    linear-gradient(rgb(var(--ink-rgb)/.1) 1px,transparent 1px) 0 0/80px 80px,
-    linear-gradient(90deg,rgb(var(--ink-rgb)/.1) 1px,transparent 1px) 0 0/80px 80px;
-  transform:rotateX(78deg);transform-origin:50% 0;
-  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%);mask-image:linear-gradient(to bottom,transparent,#000 45%)}
+/* the room: plain paper with a soft tint */
+.zg-room{position:absolute;inset:0;pointer-events:none}
 .zg-room::before{content:'';position:absolute;inset:0;
   background:radial-gradient(ellipse 45% 30% at 8% 50%,rgb(var(--accent-rgb)/.10),transparent 70%),radial-gradient(ellipse 40% 30% at 94% 40%,rgb(var(--cream-rgb)/.6),transparent 70%)}
 
 .zg-orbit,.zg-cards{position:absolute;inset:0;transform-style:preserve-3d}
 .zg-orbit{will-change:transform}
 
-.zg-core{position:absolute;left:50%;top:50%;width:clamp(240px,30vw,440px);height:clamp(360px,72%,640px);transform:translate(-50%,-50%);display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+.zg-core{position:absolute;left:50%;top:50%;width:clamp(320px,42vw,620px);height:clamp(480px,84%,750px);transform:translate(-50%,-50%);display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
 .zg-core picture{display:contents}
 .zg-core img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 30px 40px rgb(var(--ink-rgb)/.25))}
 .zg-core-ph{display:none}
 .zg-core-empty .zg-core-ph{display:grid;place-items:center;width:min(240px,70%);aspect-ratio:1;align-self:center;border-radius:50%;border:1px dashed rgb(var(--ink-rgb)/.25);font:italic 900 clamp(90px,10vw,140px)/1 var(--serif);color:var(--ink);background:radial-gradient(circle,rgb(var(--card-rgb)/.9),rgb(var(--card-rgb)/.2))}
 
-.zg-card{position:absolute;left:50%;top:48%;width:clamp(150px,14vw,215px);aspect-ratio:16/9;margin:0;padding:0;border:0;border-radius:6px;background:var(--ink);overflow:hidden;cursor:pointer;
+.zg-card{position:absolute;left:50%;top:48%;width:clamp(112px,10vw,156px);aspect-ratio:16/9;margin:0;padding:0;border:0;border-radius:6px;background:var(--ink);overflow:hidden;cursor:pointer;
   translate:-50% -50%;box-shadow:0 18px 40px rgb(var(--ink-rgb)/.22),0 2px 6px rgb(var(--ink-rgb)/.18);transition:box-shadow .25s,outline-color .25s,scale .3s cubic-bezier(.16,1,.3,1);will-change:transform,opacity;outline:2px solid transparent;outline-offset:3px}
 .zg-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .zg-card .zg-num{position:absolute;left:8px;top:6px;font:600 10px var(--mono);color:var(--paper);text-shadow:0 1px 4px rgb(var(--ink-rgb)/.6);opacity:0;transition:opacity .2s}
@@ -78,10 +68,10 @@
 .zg-flat{height:auto;perspective:none;cursor:default;padding:24px 0 0}
 .zg-flat .zg-room{display:none}
 .zg-flat .zg-orbit{position:relative;inset:auto;transform:none!important}
-.zg-flat .zg-core{position:relative;left:auto;top:auto;transform:none!important;margin:0 auto 18px;height:auto;width:min(260px,70vw)}
-.zg-flat .zg-core img{max-height:340px}
+.zg-flat .zg-core{position:relative;left:auto;top:auto;transform:none!important;margin:0 auto 18px;height:auto;width:min(330px,84vw)}
+.zg-flat .zg-core img{max-height:450px}
 .zg-flat .zg-cards{position:relative;inset:auto;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 24px;transform:none}
-.zg-flat .zg-card{position:relative;left:auto;top:auto;translate:none;flex:0 0 78vw;max-width:360px;scroll-snap-align:center;transform:none!important;opacity:1!important;filter:none!important}
+.zg-flat .zg-card{position:relative;left:auto;top:auto;translate:none;flex:0 0 60vw;max-width:280px;scroll-snap-align:center;transform:none!important;opacity:1!important;filter:none!important}
 .zg-flat .zg-card .zg-num{opacity:1}
 .zg-flat .zg-label,.zg-flat .zg-view{display:none}
 .zg-flat .zg-foot{position:relative;background:none;padding:6px 20px 40px}
