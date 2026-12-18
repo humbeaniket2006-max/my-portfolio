@@ -1,8 +1,14 @@
+/* Every colour on the site comes from here. One accent (green); cream is the quiet second tone.
+   The -rgb versions are for transparent tints: rgb(var(--ink-rgb)/.2) */
 :root{
-  --bg:#f5f2eb; --bg2:#edeae2; --fg:#0f0e0b;
+  --ink-rgb:20 18 16; --paper-rgb:245 242 235; --cream-rgb:243 231 215; --card-rgb:255 255 255;
+  --accent-rgb:26 122 60; --accent-dark-rgb:120 210 135;
+  --ink:rgb(var(--ink-rgb)); --paper:rgb(var(--paper-rgb)); --paper-2:#edeae2;
+  --cream:rgb(var(--cream-rgb)); --card:rgb(var(--card-rgb));
+  --accent:rgb(var(--accent-rgb));            /* on light backgrounds */
+  --accent-dark:rgb(var(--accent-dark-rgb));  /* the same green, lighter, for dark backgrounds */
   --muted:#6b6357; --muted2:#a09890;
-  --accent:#1a7a3c;
-  --border:rgba(15,14,11,.1); --card:#fff;
+  --border:rgb(var(--ink-rgb)/.1);
   --serif:'Playfair Display',serif;
   --sans:'Syne',sans-serif;
   --mono:'DM Mono',monospace;

@@ -24,7 +24,7 @@ function renderTool(tool) {
 
 export function renderSkills() {
   const grid = document.getElementById('sklist');
-  const tones = ['ink', 'red', 'green', 'cream'];
+  const tones = ['ink', 'accent', 'cream', 'ink'];
   grid.innerHTML = toolGroups.map((group, i) => {
     const items = tools.filter(t => t.tag === group);
     return `<div class="sk-row t-${tones[i % tones.length]}"><div class="sk-lbl"><b>0${i + 1}</b><span>${esc(group)}</span><sup>${items.length} tools</sup></div><div class="sk-tools">${items.map(renderTool).join('')}</div></div>`;

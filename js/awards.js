@@ -1,6 +1,6 @@
 import { awards } from '../data/awards.js';
 
-const tone = org => /google/i.test(org) ? 'green' : /ibm/i.test(org) ? 'ink' : /simplilearn/i.test(org) ? 'red' : 'cream';
+const tone = org => /ibm/i.test(org) ? 'ink' : /google|simplilearn/i.test(org) ? 'card' : 'cream';
 const tilt = [-1.2, .8, -.6, 1, -.9, .6, -.5, 1.1, -.8];
 
 function renderAward(a, i) {

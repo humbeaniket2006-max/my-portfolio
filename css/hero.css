@@ -1,24 +1,24 @@
-#hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:#171410}
+#hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--ink)}
 /* Framing (object-position, scale) is shared with the film: see css/preloader.css */
 .h-img{position:absolute;inset:0;width:100%;height:100%}
 .h-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 52px 60px}
 .h-top-row{position:absolute;top:0;left:0;right:0;padding:100px 52px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
 .h-tag-left{display:flex;flex-direction:column;gap:5px}
-.h-tag-left span{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.68);font-family:var(--mono);text-shadow:0 1px 10px rgba(0,0,0,.45)}
-.h-tag-left .acc{color:rgba(125,245,155,.95)}
-.h-tag-right{font-family:var(--mono);font-size:9px;color:rgba(255,255,255,.58);letter-spacing:.2em;text-align:right;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.h-tag-left span{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:rgb(var(--card-rgb)/.68);font-family:var(--mono);text-shadow:0 1px 10px rgb(var(--ink-rgb)/.45)}
+.h-tag-left .acc{color:rgb(var(--accent-dark-rgb)/.95)}
+.h-tag-right{font-family:var(--mono);font-size:9px;color:rgb(var(--card-rgb)/.58);letter-spacing:.2em;text-align:right;text-shadow:0 1px 10px rgb(var(--ink-rgb)/.45)}
 .h-main{will-change:transform}
-.h-title{font-family:var(--serif);font-weight:900;font-size:clamp(62px,9.5vw,140px);line-height:.88;letter-spacing:-.01em;color:#fff}
+.h-title{font-family:var(--serif);font-weight:900;font-size:clamp(62px,9.5vw,140px);line-height:.88;letter-spacing:-.01em;color:var(--card)}
 .h-line{overflow:hidden;display:block}
 .h-li{display:block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
 .h-li.in{transform:translateY(0)}
-.h-li em{font-style:italic;color:rgba(255,255,255,.82)}
-.h-sub{font-size:11.5px;font-family:var(--mono);font-weight:400;color:rgba(255,255,255,.76);letter-spacing:.14em;text-transform:uppercase;margin-top:20px;opacity:0;transform:translateY(10px);text-shadow:0 1px 12px rgba(0,0,0,.45);transition:opacity .8s 1s,transform .8s 1s}
+.h-li em{font-style:italic;color:rgb(var(--card-rgb)/.82)}
+.h-sub{font-size:11.5px;font-family:var(--mono);font-weight:400;color:rgb(var(--card-rgb)/.76);letter-spacing:.14em;text-transform:uppercase;margin-top:20px;opacity:0;transform:translateY(10px);text-shadow:0 1px 12px rgb(var(--ink-rgb)/.45);transition:opacity .8s 1s,transform .8s 1s}
 .h-sub.in{opacity:1;transform:none}
 .h-bot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:36px;will-change:transform}
-.h-desc{font-size:12px;line-height:1.85;color:rgba(255,255,255,.78);max-width:280px;font-family:var(--mono);font-weight:400;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.h-desc{font-size:12px;line-height:1.85;color:rgb(var(--card-rgb)/.78);max-width:280px;font-family:var(--mono);font-weight:400;text-shadow:0 1px 12px rgb(var(--ink-rgb)/.45)}
 .h-actions{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
-.h-btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:12px 24px;border:1px solid rgba(255,255,255,.22);border-radius:100px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.9);background:rgba(30,28,24,.55);transition:background .3s,border-color .3s,color .3s,transform .25s}
+.h-btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:12px 24px;border:1px solid rgb(var(--card-rgb)/.22);border-radius:100px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--card-rgb)/.9);background:rgb(var(--ink-rgb)/.55);transition:background .3s,border-color .3s,color .3s,transform .25s}
 .h-location{margin-top:6px;display:block}
 .h-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .h-sound{cursor:pointer;font:inherit;font-family:var(--mono);font-size:10px}
