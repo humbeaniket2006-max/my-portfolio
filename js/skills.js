@@ -10,7 +10,7 @@ function renderTool(tool) {
     ? `<svg class="tool-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="${tool.path}"/></svg>`
     : `<span class="tool-word" aria-hidden="true">${esc(tool.name)}</span>`;
   const proj = tool.project ? `<span class="tool-proj" aria-hidden="true">${esc(tool.project.split(',')[0])} &#8599;</span>` : '';
-  const body = `<span class="tool-glow"></span>${mark}<span class="tool-name">${esc(tool.name)}</span>${proj}`;
+  const body = `<span class="tool-glow"></span>${mark}<span class="tool-name">${esc(tool.short || tool.name)}</span>${proj}`;
   const style = tool.color ? ` style="--brand:${tool.color}"` : '';
   if (!tool.project) return `<div class="tool"${style}>${body}</div>`;
   return `<a class="tool" href="#proj-wrapper"${style} data-proj="${esc(tool.project)}" aria-label="${esc(tool.name)}, used in ${esc(tool.project)}">${body}</a>`;
