@@ -13,7 +13,7 @@ const slug = p => (p.image || '').split('/').pop().replace(/-720\.webp$|\.webp$/
 const REST_MS = 9000;
 const thumbOf = p => p.thumb || `assets/images/work/thumbs/${slug(p)}.webp`;
 
-const srcset = p => p.thumb || !slug(p) ? '' : ` srcset="${[480, 720].map(w => `assets/images/work/thumbs/${slug(p)}-${w}.webp ${w}w`).join(', ')}" sizes="(max-width:760px) min(78vw,360px), (pointer:coarse) 360px, 215px"`;
+const srcset = p => p.thumb || !slug(p) ? '' : ` srcset="${[480, 720].map(w => `assets/images/work/thumbs/${slug(p)}-${w}.webp ${w}w`).join(', ')}" sizes="(max-width:760px) min(60vw,280px), (pointer:coarse) 280px, 170px"`;
 
 export function initProjectGallery() {
   const stage = document.getElementById('zgStage');
@@ -134,8 +134,8 @@ export function initProjectGallery() {
 
   function layout(t, dt) {
     const w = stageW, h = stageH;
-    const R = Math.min(w * 0.4, 560);
-    const ringH = Math.min(h * 0.24, 170);
+    const R = Math.min(w * 0.43, 640);
+    const ringH = Math.min(h * 0.27, 215);
     const bands = items.length > 8 ? 3 : 1;
     for (let i = 0; i < cards.length; i++) {
       const s = state[i];
@@ -147,13 +147,16 @@ export function initProjectGallery() {
       // Push the ring back so the front cards are not blown up by perspective.
       const z = Math.cos(a) * r - r * 0.6;
       const bob = zeroG ? Math.sin(t * 0.0006 * s.drift + s.phase) * 22 : 0;
-      const y = (band - 1) * ringH + (zeroG ? s.yOff * ringH * 0.7 : 0) + bob;
-      const rz = zeroG ? Math.sin(t * 0.0004 * s.drift + s.phase) * 9 * s.tumble : 0;
+      // Top-row cards rise as they pass the middle, so they float over the head and never cover the face.
+      const lift = bands === 3 && band === 0 && Math.cos(a) > 0 ? Math.max(0, Math.cos(Math.min(Math.abs(x) / (w * 0.2), 1) * Math.PI) * 0.5 + 0.5) * h * 0.08 : 0;
+      const yRow = (zeroG ? s.yOff * ringH * 0.7 : 0) * (1 - lift / (h * 0.08));
+      const y = (band - 1) * ringH + yRow + bob * (lift ? 0.5 : 1) - lift;
+      const rz = zeroG ? Math.sin(t * 0.0004 * s.drift + s.phase) * 5 * s.tumble : 0;
       const ry = -Math.sin(a) * 30;
       const near = (Math.cos(a) + 1) / 2; // 0 back, 1 front
       const el = cards[i];
       el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg)`;
-      el.style.opacity = (0.3 + near * 0.7).toFixed(2);
+      el.style.opacity = (0.12 + near * 0.88).toFixed(2); // far cards nearly vanish, which keeps the scene calm
       // Both of these repaint, so they change in steps, and only when the step changes.
       const depth = Math.round(near * 40);
       if (s.depthNow !== depth) { s.depthNow = depth; el.style.zIndex = String(depth); }
