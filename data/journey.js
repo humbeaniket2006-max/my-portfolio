@@ -21,5 +21,5 @@ export const education = [
 export const leadership = [
   { dates: '2020–21, 2023–24', title: 'House Captain', summary: 'Led 40 students in inter-house competitions and activities.' },
   { dates: '2020 – 2022', title: 'NCC Team Leader', summary: 'Led 25 cadets in drills, parades, and structured training.' },
-  { dates: '2023 – 2024', title: 'Gold Medal &mdash; HelpAge India', summary: 'Outstanding community service and sustained social impact.' }
+  { dates: '2023 – 2024', title: 'Gold Medal, HelpAge India', summary: 'Outstanding community service and sustained social impact.' }
 ];
