@@ -20,6 +20,9 @@
 
 .tool{--brand:#141210;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:1/1;min-width:0;padding:12px 6px;container-type:inline-size;border:2px solid #141210;border-radius:14px;background:#fff;color:#141210;box-shadow:4px 4px 0 #141210;transition:box-shadow .25s,background .25s,opacity .25s;text-decoration:none;will-change:transform}
 .tool-logo{width:34px;height:34px;flex:none;fill:#141210;transition:fill .25s}
+img.tool-logo{object-fit:contain;filter:grayscale(1) brightness(.6);transition:filter .25s}
+img.tool-wide{width:84%;height:auto;aspect-ratio:320/63}
+.tool.active img.tool-logo,.tool:focus-visible img.tool-logo{filter:none}
 /* Wordmarks scale with their tile (cqi = 1% of its inner width), so the longest one always fits */
 .tool-word{min-height:34px;display:flex;align-items:center;font:800 11px/1.1 var(--sans);font-size:clamp(9px,10.6cqi,14px);letter-spacing:-.01em;color:#141210;text-align:center}
 .tool-name{font:700 9px/1.25 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;text-wrap:balance;transition:opacity .2s}
@@ -31,7 +34,7 @@
 .sk-grid.has-hover .tool:not(.active){opacity:.5}
 .sk-row .tool{--sh:var(--hd)}
 .sk-row.t-ink .tool,.sk-row.t-cream .tool{--sh:#e8344a}
-.tool-word + .tool-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tool-word + .tool-name,.tool-wide + .tool-name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 @media(max-width:1100px){.sk-tools{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){
@@ -47,7 +50,7 @@
   .sk-tools{gap:8px;padding:12px}
   .tool{padding:10px 4px}
   .sk-row{box-shadow:6px 6px 0 var(--sh)}
-  .tool-logo{width:28px;height:28px}
+  .tool-logo:not(.tool-wide){width:28px;height:28px}
   .tool-word{min-height:28px}
 }
 @media(max-width:355px){.sk-tools{grid-template-columns:repeat(2,1fr)}}
