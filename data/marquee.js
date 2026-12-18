@@ -1,3 +1,3 @@
-export const capabilities = ['CRM Infrastructure', 'Data Pipelines', 'Computer Vision', 'OpenVINO', 'TypeScript', 'Python', 'Growth Automation'];
+export const capabilities = ['MCP Servers', 'AI Agents', 'AI Integrations', 'Data Pipelines', 'Python', 'TypeScript', 'OpenVINO'];
 
-export const tooling = ['Freshsales', 'FastAPI', 'Mixpanel', 'GitHub Actions', 'JSON-LD', 'Notion'];
+export const tooling = ['Freshworks', 'FastAPI', 'Mixpanel', 'GitHub Actions', 'JSON-LD', 'Notion'];
