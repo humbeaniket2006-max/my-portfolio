@@ -1,4 +1,4 @@
-/* Intro film: NYC street -> sky -> skyline -> dusk dive through a window into
+/* Intro film: Chennai shoreline -> skyline -> dusk dive through a window into
    the IVB lounge. The last frame is the hero video itself, framed exactly like
    #hImg, so the hand-off has no visible cut. Inlined in index.html by the build. */
 #preloader{position:fixed;inset:0 0 auto;height:100vh;height:100svh;z-index:10000;contain:strict;width:100%;background:#0b0906;overflow:hidden;user-select:none;-webkit-user-select:none;transition:opacity .5s ease}
