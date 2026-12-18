@@ -234,7 +234,8 @@ export function initProjectGallery() {
     if (flat()) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); step(-1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); step(1); }
-    if (e.key === 'Enter' && e.target === stage && items[front]) openProject(items[front], items);
+    // preventDefault: otherwise the same key press also clicks the modal's Close button
+    if (e.key === 'Enter' && e.target === stage && items[front]) { e.preventDefault(); openProject(items[front], items); }
   });
 
   toggle.addEventListener('click', () => {

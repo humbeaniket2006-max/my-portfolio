@@ -1,0 +1,21 @@
+/* Work section: the six featured projects, then a button for the full gallery */
+.fp-grid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:30px 28px;padding:44px 52px 0;position:relative;z-index:3}
+.fp-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.fp-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:2px solid var(--ink)}
+.fp-card h3{padding:20px 22px 0;font:900 22px/1.15 var(--serif);color:var(--ink);text-wrap:balance}
+.fp-card button{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.fp-card button::after{content:'';position:absolute;inset:0} /* the whole card is the click area */
+.fp-card button:focus-visible{outline:none}
+.fp-card:focus-within:has(:focus-visible){outline:3px solid var(--accent);outline-offset:4px}
+.fp-card p{padding:10px 22px 24px;font:400 14.5px/1.55 var(--sans);color:var(--muted)}
+.fp-card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--accent)}
+.fp-card:hover h3{color:var(--accent)}
+.fp-more{display:flex;justify-content:center;padding:48px 52px 88px;position:relative;z-index:3}
+.fp-btn{min-height:48px;padding:14px 28px;border:2px solid var(--ink);border-radius:100px;background:var(--ink);color:var(--paper);font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s,border-color .2s}
+.fp-btn:hover{background:var(--accent);border-color:var(--accent)}
+.fp-btn:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.fp-all h3:focus{outline:none}
+@media(max-width:1100px){.fp-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.fp-grid{padding:30px 20px 0;gap:22px 18px}.fp-more{padding:36px 20px 64px}}
+@media(max-width:600px){.fp-grid{grid-template-columns:1fr}.fp-card h3{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.fp-card{transition:none}}

@@ -45,14 +45,13 @@ From `LINES` in `js/preloader.js`, in film seconds. Each line starts fading 0.5s
 
 | Line | Start | End | Picture |
 | --- | --- | --- | --- |
-| Welcome. | 0.6 | 2.6 | Street and sky |
-| I'm Aniket Humbe. | 3.0 | 5.2 | Street and sky |
-| I build the systems businesses run on. | 5.6 | 7.97 | Skyline, into the dissolve to dusk |
+| Welcome. | 0.6 | 2.6 | Marina Beach shoreline |
+| I'm Aniket Humbe. | 3.0 | 5.2 | Rising from the beach toward the city |
 | Come on in. | 8.77 | 11.53 | Dusk, through the window |
 
 The caption shows from 0.5 to 2.6. The letterbox bars slide away at 12.2.
 
-`edit_intro.py` works out the same times and writes them to `cues.json` when it rebuilds the film from `source/veo-source.mp4`. After a rebuild, compare that file with `LINES`, `CUES`, `HERO_CUE` and `FILM_LENGTH`.
+**`edit_intro.py` and `source/veo-source.mp4` no longer produce the current film.** They make the earlier version, so a rebuild from them would bring back the old opening. The current film was edited separately: 0 to 7.95s is the drone flight over Marina Beach into the dusk skyline, 7.95 to 8.55s dissolves to the window shot, and everything after that is the earlier film. A 1.14x zoom eases back to the full frame between 11.5 and 12.3s, so the last frame still matches the hero.
 
 ## Animation loops
 
@@ -88,8 +87,8 @@ One: `.proj-modal`, only while a project is open and only with a mouse. Touch sc
 | --- | --- | --- |
 | All | `site.min.js`, `site.min.css` | 34KB and 9KB gzipped |
 | All | Google Fonts: Anton, DM Mono, Playfair Display, Syne | see PERF.md |
-| Intro, phone | `intro-film-m.mp4`, poster | 1.08MB, 22KB |
-| Intro, desktop | `intro-film.mp4`, poster | 2.95MB, 36KB |
+| Intro, phone | `intro-film-m.mp4`, poster | 1.07MB, 21KB |
+| Intro, desktop | `intro-film.mp4`, poster | 2.92MB, 33KB |
 | Hero, phone | `hero-ivb-m.mp4`, poster | 1.49MB, 14KB |
 | Hero, desktop | `hero-ivb.mp4`, poster | 2.79MB, 26KB |
 | Nav | `logo.webp`, `logo-black.webp` | 2KB each |

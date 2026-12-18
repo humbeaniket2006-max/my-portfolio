@@ -1,5 +1,5 @@
-// Intro film: a Veo-generated NYC flight, edited to ~13.6s, that flies through
-// a window into the IVB lounge. It ends on the hero video itself
+// Intro film: a generated drone flight over Marina Beach and Chennai, edited to
+// ~13.6s, that flies through a window into the IVB lounge. It ends on the hero video itself
 // (framed like #hImg), so at the end the hero video is cued
 // to HERO_CUE and the overlay is removed with no visible cut.
 // See tools/intro-film/FLOW.md.
@@ -8,13 +8,12 @@ import { loadHero } from './media.js';
 const SEEN_KEY = 'intro-seen';
 const HERO_CUE = 1.6;          // the film's last frame is the hero at 1.57s; this is the next one
 
-// Overlay timings, in film seconds. Shots: street and sky 0-7.1, dissolve
-// to dusk 7.1-8.4, dive through the window 8.4-11.6, real hero 11.6-13.6.
+// Overlay timings, in film seconds. Shots: Chennai shoreline and skyline 0-7.95,
+// dissolve to the window 7.95-8.55, dive through the window 8.55-11.6, real hero 11.6-13.6.
 const CUES = { capIn: 0.5, capOut: 2.6, barsOff: 12.2 };
 const LINES = [
   { text: 'Welcome.', t0: 0.6, t1: 2.6 },
   { text: "I'm Aniket Humbe.", t0: 3.0, t1: 5.2, em: true },
-  { text: 'I build the systems businesses run on.', t0: 5.6, t1: 7.97, small: true },
   { text: 'Come on in.', t0: 8.77, t1: 11.53, em: true },
 ];
 const FILM_LENGTH = 13.63;
