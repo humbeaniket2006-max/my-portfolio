@@ -3,8 +3,8 @@
 #proj-wrapper::before{display:none}
 
 .zg-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:0 52px;position:relative;z-index:3}
-.zg-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(40px,5.6vw,84px);line-height:.95;letter-spacing:-.02em}
-.zg-head h2 em{font-style:italic;color:var(--accent)}
+.zg-head h2,.zg-head h3{font-family:var(--serif);font-weight:900;font-size:clamp(40px,5.6vw,84px);line-height:.95;letter-spacing:-.02em}
+.zg-head h2 em,.zg-head h3 em{font-style:italic;color:var(--accent)}
 .zg-head p{max-width:300px;font:300 14px/1.7 var(--sans);color:var(--muted)}
 
 #proj-wrapper .filter-bar{display:flex;gap:28px;flex-wrap:wrap;margin:28px 0 0;padding:0 52px;position:relative;z-index:3}
