@@ -14,6 +14,10 @@
 .cert.t-red{--chip:#e8344a;--sh:#e8344a}
 .cert.t-ink{--bgc:#141210;--fgc:#f3e7d7;--chip:#f3e7d7;--chipfg:#141210;--sh:#e8344a}
 .cert.t-cream{--bgc:#f3e7d7;--chip:#141210;--sh:#141210}
+/* Whole certificate on a pale mat: never cropped, stretched or enlarged past its own size */
+.cert-img{position:relative;display:block;aspect-ratio:7/5;margin:-22px -22px 8px;background:#e4dfd3;border-bottom:2px solid #141210;border-radius:14px 14px 0 0}
+.cert-img img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:scale-down}
+.cert:not(:has(.cert-img)){align-self:start} /* text card: keep its own height next to image cards */
 .cert-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .cert-org{padding:6px 10px;border-radius:6px;background:var(--chip);color:var(--chipfg);font:700 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .cert-yr{font:400 26px/1 'Anton',var(--sans);opacity:.85}
