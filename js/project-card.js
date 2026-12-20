@@ -1,6 +1,6 @@
 import { esc } from './helpers.js';
 
-const groupGlyph = { 'Data and Infrastructure': '↗', 'Growth and Automation': '+', 'Product and Interfaces': '◌' };
+const groupGlyph = { 'Data and Infrastructure': '↗', 'Agents and Automation': '+', 'Product and Interfaces': '◌' };
 
 export function placeholder(project, index) {
   const glyph = groupGlyph[project.group];
