@@ -1,4 +1,5 @@
 /* Every colour on the site comes from here. One accent (green); cream is the quiet second tone.
+   The posters have their own red (about #f92a3d). It belongs to the poster artwork only: never use it in CSS.
    The -rgb versions are for transparent tints: rgb(var(--ink-rgb)/.2) */
 :root{
   --ink-rgb:20 18 16; --paper-rgb:245 242 235; --cream-rgb:243 231 215; --card-rgb:255 255 255;
@@ -9,6 +10,17 @@
   --accent-dark:rgb(var(--accent-dark-rgb));  /* the same green, lighter, for dark backgrounds */
   --muted:#6b6357; --muted2:#a09890;
   --border:rgb(var(--ink-rgb)/.1);
+  /* Section headings. On light backgrounds the italic word is --accent, on dark ones --accent-dark. */
+  --h2-size:clamp(40px,6vw,80px);
+  /* Corners */
+  --r-sm:6px;      /* chips, small badges */
+  --r-md:12px;     /* tool and logo tiles, inputs */
+  --r-lg:18px;     /* cards, panels, project pop-up */
+  --r-pill:100px;  /* buttons, filter pills */
+  /* Hard offset shadows: add the colour, as in box-shadow:var(--sh-md) var(--ink) */
+  --sh-sm:4px 4px 0; --sh-sm-hover:6px 6px 0;   /* tool tiles, small buttons */
+  --sh-md:6px 6px 0; --sh-md-hover:9px 9px 0;   /* cards */
+  --sh-lg:8px 8px 0; --sh-lg-hover:11px 11px 0; /* large panels */
   --serif:'Playfair Display',serif;
   --sans:'Syne',sans-serif;
   --mono:'DM Mono',monospace;

@@ -1,6 +1,6 @@
 /* Work section: the six featured projects, then the full gallery */
 .fp-grid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:30px 28px;padding:44px 52px 0;position:relative;z-index:3}
-.fp-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.fp-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--sh-md) var(--ink);overflow:hidden;transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
 .fp-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:2px solid var(--ink)}
 .fp-card h3{padding:20px 22px 0;font:900 22px/1.15 var(--serif);color:var(--ink);text-wrap:balance}
 .fp-card button{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer}
@@ -8,7 +8,7 @@
 .fp-card button:focus-visible{outline:none}
 .fp-card:focus-within:has(:focus-visible){outline:3px solid var(--accent);outline-offset:4px}
 .fp-card p{padding:10px 22px 24px;font:400 14.5px/1.55 var(--sans);color:var(--muted)}
-.fp-card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--accent)}
+.fp-card:hover{transform:translate(-3px,-3px);box-shadow:var(--sh-md-hover) var(--accent)}
 .fp-card:hover h3{color:var(--accent)}
 .fp-all{padding-top:110px}
 @media(max-width:1100px){.fp-grid{grid-template-columns:repeat(2,1fr)}}

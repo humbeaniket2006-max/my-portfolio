@@ -1,23 +1,26 @@
 #awards{position:relative;padding:110px 52px 120px;background:var(--paper-2);overflow:hidden}
 #awards::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgb(var(--ink-rgb)/.08) 1px,transparent 1.2px);background-size:18px 18px;pointer-events:none}
 .aw-hdr{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
-.aw-h2{font-family:var(--serif);font-size:clamp(40px,6vw,78px);font-weight:900;line-height:.93;color:var(--ink)}
-.aw-h2 em{font-style:italic;color:var(--muted2)}
-.aw-count{display:flex;align-items:center;gap:12px;padding:12px 18px 12px 16px;background:var(--accent);color:var(--paper);border:2.5px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 var(--ink);transform:rotate(2deg)}
+.aw-h2{font-family:var(--serif);font-size:var(--h2-size);line-height:.93;letter-spacing:-.01em;font-weight:900;color:var(--ink)}
+.aw-h2 em{font-style:italic;color:var(--accent)}
+.aw-count{display:flex;align-items:center;gap:12px;padding:12px 18px 12px 16px;background:var(--accent);color:var(--paper);border:2.5px solid var(--ink);border-radius:var(--r-md);box-shadow:var(--sh-md) var(--ink);transform:rotate(2deg)}
 .aw-count span{font:900 50px/.9 var(--serif);font-variant-numeric:lining-nums}
-.aw-count small{font:700 9.5px/1.45 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.aw-count small{font:700 10px/1.45 var(--mono);letter-spacing:.16em;text-transform:uppercase}
 
 .aw-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:28px 26px}
-.cert{--bgc:var(--card);--fgc:var(--ink);--chip:var(--accent);--chipfg:var(--paper);position:relative;display:flex;flex-direction:column;gap:10px;min-height:196px;padding:22px 22px 20px;background:var(--bgc);color:var(--fgc);border:2px solid var(--ink);border-radius:16px;box-shadow:7px 7px 0 var(--sh,var(--ink));transform:rotate(var(--r));transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;text-decoration:none}
-.cert:hover{transform:rotate(0) translate(-3px,-3px);box-shadow:10px 10px 0 var(--sh,var(--ink))}
+.cert{--bgc:var(--card);--fgc:var(--ink);--chip:var(--accent);--chipfg:var(--paper);position:relative;display:flex;flex-direction:column;gap:10px;min-height:196px;padding:22px 22px 20px;background:var(--bgc);color:var(--fgc);border:2px solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--sh-md) var(--sh,var(--ink));transform:rotate(var(--r));transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;text-decoration:none}
+.cert:hover{transform:rotate(0) translate(-3px,-3px);box-shadow:var(--sh-md-hover) var(--sh,var(--ink))}
 .cert.t-ink{--bgc:var(--ink);--fgc:var(--cream);--chip:var(--cream);--chipfg:var(--ink);--sh:var(--accent)}
 .cert.t-cream{--bgc:var(--cream);--chip:var(--ink);--chipfg:var(--cream)}
-/* Whole certificate on a pale mat: never cropped, stretched or enlarged past its own size */
-.cert-img{position:relative;display:block;aspect-ratio:7/5;margin:-22px -22px 8px;background:var(--paper-2);border-bottom:2px solid var(--ink);border-radius:14px 14px 0 0}
-.cert-img img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:scale-down}
-.cert:not(:has(.cert-img)){align-self:start} /* text card: keep its own height next to image cards */
+/* Whole certificate on a pale mat, the same padding for every one: never cropped or stretched */
+.cert-img{position:relative;display:block;aspect-ratio:7/5;margin:-22px -22px 8px;background:var(--paper-2);border-bottom:2px solid var(--ink);border-radius:calc(var(--r-lg) - 2px) calc(var(--r-lg) - 2px) 0 0}
+.cert-img img{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain}
+/* No certificate image: a cream panel of the same height with the issuer's name. CSS cannot read
+   the name from the card, so each issuer needs its own line below. */
+.cert:not(:has(.cert-img))::before{content:'';display:grid;place-items:center;aspect-ratio:7/5;margin:-22px -22px 8px;background:var(--cream);color:var(--ink);border-bottom:2px solid var(--ink);border-radius:calc(var(--r-lg) - 2px) calc(var(--r-lg) - 2px) 0 0;font:italic 900 clamp(28px,3vw,40px)/1 var(--serif)}
+.cert[href*="simpli-web"]:not(:has(.cert-img))::before{content:'Simplilearn'}
 .cert-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.cert-org{padding:6px 10px;border-radius:6px;background:var(--chip);color:var(--chipfg);font:700 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.cert-org{padding:6px 10px;border-radius:var(--r-sm);background:var(--chip);color:var(--chipfg);font:700 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
 .cert-yr{font:900 22px/1 var(--serif);font-variant-numeric:lining-nums;opacity:.85}
 .cert-nm{margin-top:6px;font:900 20px/1.15 var(--serif)}
 .cert-sb{font:300 13px/1.55 var(--sans);opacity:.72}
@@ -32,7 +35,6 @@
 }
 @media(max-width:600px){
   .aw-grid{grid-template-columns:1fr;gap:20px}
-  .cert{min-height:0;box-shadow:5px 5px 0 var(--sh,var(--ink))}
-  .aw-h2{font-size:clamp(30px,10vw,50px)}
+  .cert{min-height:0}
 }
 @media(prefers-reduced-motion:reduce){.cert{transition:none}}
