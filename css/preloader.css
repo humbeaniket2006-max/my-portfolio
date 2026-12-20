@@ -29,7 +29,7 @@
 .pl-name{top:calc(4.5vh - .6em);left:32px;font:italic 900 clamp(16px,1.8vw,22px)/1.3 var(--serif);opacity:.85}
 .pl-count{contain:layout style;left:28px;bottom:calc(9vh + 14px);font:800 clamp(48px,7vw,104px)/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-shadow:0 2px 24px rgb(var(--ink-rgb)/.35);transition:opacity .5s,transform .5s}
 .pl-count.out{opacity:0;transform:translateY(16px)}
-.pl-cap{left:50%;bottom:calc(4.5vh - .5em);transform:translateX(-50%);margin:0;font:11px var(--mono);letter-spacing:.36em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .6s}
+.pl-cap{left:50%;bottom:calc(4.5vh - .5em);transform:translateX(-50%);margin:0;font:11px var(--mono);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;opacity:0;transition:opacity .6s}
 .pl-cap.show{opacity:.8}
 
 /* Welcome lines, timed to the film (see LINES in js/preloader.js) */
@@ -50,14 +50,14 @@
   @keyframes plWordBlur{from{opacity:0;transform:translateY(-.45em);filter:blur(12px)}60%{opacity:1;filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
 }
 
-.pl-skip{right:max(28px,env(safe-area-inset-right));bottom:calc(4.5vh - 22px);min-height:44px;font:10px var(--mono);letter-spacing:.28em;text-transform:uppercase;opacity:.7;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:rgb(var(--paper-rgb)/.35);text-underline-offset:6px}
+.pl-skip{right:max(28px,env(safe-area-inset-right));bottom:calc(4.5vh - 22px);min-height:44px;font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;opacity:.7;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:rgb(var(--paper-rgb)/.35);text-underline-offset:6px}
 .pl-skip:hover,.pl-skip:focus-visible{opacity:1;outline:none;text-decoration-color:currentColor}
 
 @media(max-width:600px){
   .pl-name{left:20px}
   .pl-count{left:18px}
   .pl-skip{right:18px}
-  .pl-cap{left:18px;transform:none;font-size:9px;letter-spacing:.22em}
+  .pl-cap{left:18px;transform:none;font-size:10px;letter-spacing:.16em}
   .pl-line{font-size:clamp(28px,9vw,40px)}
   .pl-line.small{font-size:clamp(20px,6vw,28px)}
 }

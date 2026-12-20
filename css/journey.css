@@ -1,10 +1,10 @@
 #journey{position:relative;padding:115px 52px 120px;background:var(--paper)}
 .jrn-hdr{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:60px}
-.jrn-h2{font-family:var(--serif);font-size:clamp(40px,6vw,78px);font-weight:900;line-height:.93;color:var(--ink)}
-.jrn-h2 em{font-style:italic;color:var(--muted2)}
+.jrn-h2{font-family:var(--serif);font-size:var(--h2-size);line-height:.93;letter-spacing:-.01em;font-weight:900;color:var(--ink)}
+.jrn-h2 em{font-style:italic;color:var(--accent)}
 
 .jrn-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:start}
-.jcol-lbl{display:flex;align-items:baseline;gap:10px;margin-bottom:26px;font:700 11px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ink)}
+.jcol-lbl{display:flex;align-items:baseline;gap:10px;margin-bottom:26px;font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
 .jcol-lbl b{font:900 30px/1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:0;color:var(--accent)}
 .jblock + .jblock{margin-top:48px}
 
@@ -17,14 +17,14 @@
 .jtl .jcard.is-now::after{content:'';position:absolute;left:-32px;top:28px;width:16px;height:16px;border-radius:50%;background:rgb(var(--accent-rgb)/.5);pointer-events:none;animation:jPulse 2s ease-out infinite}
 @keyframes jPulse{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(2.5)}}
 
-.jcard{position:relative;display:grid;grid-template-columns:1fr;gap:16px;padding:20px 22px;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--sh,var(--ink));transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
+.jcard{position:relative;display:grid;grid-template-columns:1fr;gap:16px;padding:20px 22px;background:var(--card);border:2px solid var(--ink);border-radius:var(--r-lg);box-shadow:var(--sh-md) var(--sh,var(--ink));transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
 .jcard.has-logo{grid-template-columns:54px 1fr}
-.jcard:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--sh,var(--ink))}
+.jcard:hover{transform:translate(-3px,-3px);box-shadow:var(--sh-md-hover) var(--sh,var(--ink))}
 .jcard.is-now{--sh:var(--accent)} /* green shadow = current role */
-.j-education.jcard,.j-leadership.jcard{padding:16px 18px;box-shadow:5px 5px 0 var(--sh,var(--ink))}
+.j-education.jcard,.j-leadership.jcard{padding:16px 18px}
 .jstack{display:grid;gap:18px}
 
-.jlogo{width:54px;height:54px;border-radius:12px;border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.jlogo{width:54px;height:54px;border-radius:var(--r-md);border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 .jcard:hover .jlogo{transform:rotate(-6deg)}
 .jlogo svg{width:28px;height:28px}
 .jlogo img{width:84%;height:84%;object-fit:contain}
@@ -33,13 +33,13 @@
 
 .jmeta{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .jdate{font:10px var(--mono);letter-spacing:.12em;color:var(--muted)}
-.jnow{padding:3px 8px;border-radius:5px;background:var(--accent);color:var(--paper);font:700 9px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.jnow{padding:3px 8px;border-radius:var(--r-sm);background:var(--accent);color:var(--paper);font:700 10px/1.3 var(--mono);letter-spacing:.16em;text-transform:uppercase}
 .jtitle{font:900 19px/1.15 var(--serif);color:var(--ink);transition:color .2s}
 .j-education .jtitle,.j-leadership .jtitle{font-size:17px}
 .jcard:hover .jtitle{color:var(--accent)}
 .jorg{margin:3px 0 8px;font:700 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .jsub{margin-top:4px;font:300 13.5px/1.65 var(--sans);color:var(--muted)}
-.jcert-link{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:100px;font:700 9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);transition:background .2s,color .2s}
+.jcert-link{display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:var(--r-pill);font:700 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);transition:background .2s,color .2s}
 .jcert-link:hover{background:var(--ink);color:var(--cream)}
 
 @media(max-width:1000px){.jrn-layout{grid-template-columns:1fr;gap:56px}}
@@ -48,7 +48,6 @@
   .jrn-hdr{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:40px}
 }
 @media(max-width:480px){
-  .jrn-h2{font-size:clamp(30px,10vw,50px)}
   .jtl{padding-left:26px}
   .jtl::before{left:6px}
   .jtl .jcard::before,.jtl .jcard.is-now::after{left:-27px;width:14px;height:14px}
