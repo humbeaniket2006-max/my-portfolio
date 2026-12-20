@@ -12,7 +12,9 @@ const slug = p => (p.image || '').split('/').pop().replace(/-720\.webp$|\.webp$/
 // Until a file exists there, the card falls back to the project's current image.
 const REST_MS = 9000;
 const PERSPECTIVE = 1500;     // .zg-stage in css/gallery.css
-const BEHIND = -60;           // cards stay behind the photo, which sits at depth 0
+const BEHIND = -60;           // the photo sits at depth 0: cards pass behind it,
+const AHEAD = 60;             // except the front card, which is always in front of it
+const HOLD_MS = 3000;         // the orbit stays still this long after a project pop-up closes
 const BOB = 22;
 const thumbOf = p => p.thumb || `assets/images/work/thumbs/${slug(p)}.webp`;
 
@@ -37,12 +39,13 @@ export function initProjectGallery() {
   let cards = [];
   let state = [];            // per-card animated values
   let rot = 0, vel = 0.0009; // orbit angle and spin speed (radians per ms)
-  let target = null;         // angle to ease to after a click on a side card
+  let target = null;         // angle to ease to for the arrow keys or a focused card
   let zeroG = true;
   let dragging = false, lastX = 0, lastT = 0, moved = 0;
   let tiltX = 0, tiltY = 0, wantTiltX = 0, wantTiltY = 0;
   let raf = 0, last = performance.now(), visible = false, front = -1;
   let clock = 0, energy = 1, restAt = 0; // drift time, how awake the drift is (0-1), when to settle
+  let popup = false, holdUntil = 0; // a project pop-up is open, and when the pause after it ends
   let rect = null, stageW = 0, stageH = 0;
   let safeTop = 0, safeBottom = 0, cardH = 0; // cards stay between the nav and the bottom bar
 
@@ -65,7 +68,6 @@ export function initProjectGallery() {
       }, { once: true });
       card.addEventListener('click', e => {
         if (moved > 6) { e.preventDefault(); return; }
-        if (!flat() && i !== front) return spinTo(i);
         openProject(items[i], items);
       });
       card.addEventListener('pointerenter', e => { showLabel(i); placeLabel(e); });
@@ -73,7 +75,7 @@ export function initProjectGallery() {
       card.addEventListener('pointerleave', hideLabel);
       // Only keyboard focus spins the ring. A pointer press also focuses the card,
       // and spinning there would snap a drag back to the card it started on.
-      card.addEventListener('focus', () => { if (!flat() && !dragging) spinTo(i); });
+      card.addEventListener('focus', () => { if (!flat() && !dragging && !popup) spinTo(i); });
     });
     // Scatter values so zero gravity looks random but stays stable between frames.
     state = items.map((_, i) => ({
@@ -123,6 +125,7 @@ export function initProjectGallery() {
     const d = ((-angleOf(i) - rot) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
     target = rot + d;
     vel = 0;
+    holdUntil = 0;
     wake();
   }
 
@@ -157,8 +160,8 @@ export function initProjectGallery() {
       const r = R * (zeroG ? s.depth : 1);
       // Push the ring back so the front cards are not blown up by perspective.
       const z0 = Math.cos(a) * r - r * 0.6;
-      // Front cards pass behind the photo, scaled up so they look as near as they did in front of it.
-      const z = Math.min(z0, BEHIND);
+      // Moved in depth to pass the photo on the right side, then scaled to look the size it would be at z0.
+      const z = i === front ? AHEAD : Math.min(z0, BEHIND);
       const size = (PERSPECTIVE - z) / (PERSPECTIVE - z0);
       const x = Math.sin(a) * r * size;
       const bob = zeroG ? Math.sin(t * 0.0006 * s.drift + s.phase) * BOB : 0;
@@ -191,10 +194,12 @@ export function initProjectGallery() {
   function frame(now) {
     const dt = Math.min(now - last, 50);
     last = now;
-    const awake = dragging || target !== null || now < restAt;
+    const held = !dragging && target === null && now < holdUntil;
+    if (held) energy = 0; // then the drift eases back in
+    const awake = !held && (dragging || target !== null || now < restAt);
     energy += ((awake ? 1 : 0) - energy) * Math.min(1, dt * 0.0025);
     clock += dt * energy;
-    if (!dragging) {
+    if (!dragging && !held) {
       if (target !== null) {
         rot += (target - rot) * Math.min(1, dt * 0.008);
         if (Math.abs(target - rot) < 0.001) { rot = target; target = null; vel = 0.00025; }
@@ -205,12 +210,14 @@ export function initProjectGallery() {
         rot += vel * dt * energy;
       }
     }
-    tiltX += (wantTiltX - tiltX) * Math.min(1, dt * 0.004);
-    tiltY += (wantTiltY - tiltY) * Math.min(1, dt * 0.004);
-    layout(clock, dt);
+    if (!held) {
+      tiltX += (wantTiltX - tiltX) * Math.min(1, dt * 0.004);
+      tiltY += (wantTiltY - tiltY) * Math.min(1, dt * 0.004);
+    }
     updateFront();
-    const settled = energy < 0.004 && Math.abs(wantTiltX - tiltX) + Math.abs(wantTiltY - tiltY) < 0.02;
-    raf = visible && !flat() && !document.hidden && !settled ? requestAnimationFrame(frame) : 0;
+    layout(clock, dt);
+    const settled = !held && energy < 0.004 && Math.abs(wantTiltX - tiltX) + Math.abs(wantTiltY - tiltY) < 0.02;
+    raf = visible && !flat() && !document.hidden && !popup && !settled ? requestAnimationFrame(frame) : 0;
   }
 
   function start() {
@@ -222,7 +229,7 @@ export function initProjectGallery() {
       state.forEach(s => { s.off = s.depthNow = undefined; });
       return;
     }
-    if (!visible || document.hidden) return;
+    if (!visible || document.hidden || popup) return;
     last = performance.now();
     raf = requestAnimationFrame(frame);
   }
@@ -231,7 +238,7 @@ export function initProjectGallery() {
   stage.addEventListener('pointerdown', e => {
     if (flat() || e.button !== 0) return;
     wake();
-    dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); target = null;
+    dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); target = null; holdUntil = 0;
     stage.classList.add('drag');
   });
   stage.addEventListener('pointermove', e => {
@@ -271,6 +278,18 @@ export function initProjectGallery() {
   });
 
   view.addEventListener('click', () => { if (items[front]) openProject(items[front], items); });
+
+  /* ---------- pause for pop-ups ---------- */
+  document.addEventListener('project:open', () => {
+    popup = true; target = null;
+    cancelAnimationFrame(raf); raf = 0;
+  });
+  document.addEventListener('project:close', () => {
+    holdUntil = performance.now() + HOLD_MS;
+    restAt = holdUntil + REST_MS;
+    // Closing hands focus back to the card that was clicked, which must not spin the orbit.
+    setTimeout(() => { popup = false; start(); }, 0);
+  });
 
   /* ---------- filters ---------- */
   const buttons = document.querySelectorAll('#proj-wrapper .filter-btn');
