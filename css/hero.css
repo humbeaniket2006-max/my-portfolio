@@ -35,7 +35,7 @@
   .h-title{font-size:clamp(46px,15vw,72px)}
   .h-sub{font-size:10px;line-height:1.5}
   .h-btn{padding:10px 15px;gap:7px}
-  .h-btns{flex-wrap:nowrap;justify-content:flex-start;gap:8px}
+  .h-btns{justify-content:flex-start;gap:8px}
 }
 @media(max-width:340px){.h-btn{padding:10px 11px;letter-spacing:.02em;white-space:nowrap}}
 /* Landscape phones: compact, TV on the right, copy bottom left */
