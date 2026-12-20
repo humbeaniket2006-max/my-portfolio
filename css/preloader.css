@@ -37,6 +37,8 @@
 .pl-line.out{opacity:0}
 /* soft dark glow behind each line, so pale text reads on the bright beach shot */
 .pl-line::before{content:'';position:absolute;z-index:-1;inset:-1em -1.5em;background:radial-gradient(closest-side,rgb(var(--ink-rgb)/.66),rgb(var(--ink-rgb)/.5) 45%,transparent);opacity:0;transition:opacity .6s}
+/* long line over the pale window wall: darker, and dark right out to both ends */
+.pl-line.glow::before{inset:-1.3em -2.6em;background:radial-gradient(closest-side,rgb(var(--ink-rgb)/.84),rgb(var(--ink-rgb)/.76) 62%,rgb(var(--ink-rgb)/.4) 82%,transparent)}
 .pl-line.show::before{opacity:1}
 .pl-word{display:inline-block;white-space:pre;opacity:0}
 .pl-line.show .pl-word{animation:plWordDrop .8s cubic-bezier(.22,1,.36,1) both}

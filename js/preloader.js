@@ -14,7 +14,7 @@ const CUES = { capIn: 0.5, capOut: 2.6, barsOff: 12.2 };
 const LINES = [
   { text: 'Welcome.', t0: 0.6, t1: 2.6 },
   { text: "I'm Aniket Humbe.", t0: 3.0, t1: 5.2, em: true },
-  { text: 'I build MCP servers and AI agents.', t0: 8.77, t1: 11.53, em: true },
+  { text: 'I build MCP servers and AI agents.', t0: 8.77, t1: 11.53, em: true, glow: true },
 ];
 const FILM_LENGTH = 13.63;
 const BUFFER_AHEAD = 3;        // seconds buffered before the film starts
@@ -117,7 +117,7 @@ export function runPreloader(onDone) {
 
   function buildLine(l) {
     const p = document.createElement('p');
-    p.className = 'pl-line' + (l.em ? ' em' : '') + (l.small ? ' small' : '');
+    p.className = 'pl-line' + (l.em ? ' em' : '') + (l.small ? ' small' : '') + (l.glow ? ' glow' : '');
     p.setAttribute('aria-label', l.text);
     const words = l.text.split(/\s+/);
     words.forEach((w, i) => {
