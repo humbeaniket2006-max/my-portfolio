@@ -55,8 +55,8 @@ On desktop the whole page without video went from 2.2MB to 1.0MB.
 | JS, gzipped | 34KB | 60KB | Met |
 | CSS, gzipped | 9KB, plus 2.5KB inline | 25KB | Met |
 | Inline first-screen CSS | 7.5KB | about 6KB | Missed |
-| `intro-film.mp4` | 2.95MB | 3.5MB | Met |
-| `intro-film-m.mp4` | 1.08MB | 1.2MB | Met |
+| `intro-film.mp4` | 2.91MB | 3.5MB | Met |
+| `intro-film-m.mp4` | 1.09MB | 1.2MB | Met |
 | `hero-loop.mp4` | 0.67MB | 4.5MB | Met |
 | `hero-loop-m.mp4` | 0.30MB | 2.5MB | Met |
 

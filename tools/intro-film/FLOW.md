@@ -49,11 +49,13 @@ From `LINES` in `js/preloader.js`, in film seconds. Each line starts fading 0.5s
 | --- | --- | --- | --- |
 | Welcome. | 0.6 | 2.6 | Marina Beach shoreline |
 | I'm Aniket Humbe. | 3.0 | 5.2 | Rising from the beach toward the city |
-| I build MCP servers and AI agents. | 8.77 | 11.53 | Dusk, through the window |
+| I build MCP servers and AI agents. | 8.79 | 12.43 | Dusk, through the window |
 
-The caption shows from 0.5 to 2.6. The letterbox bars slide away at 12.2.
+The caption shows from 0.5 to 2.6. The letterbox bars slide away at 13.4, 1.4s before the end.
 
-**`edit_intro.py` and `source/veo-source.mp4` no longer produce the current film.** They make the earlier version, so a rebuild from them would bring back the old opening. The current film was edited separately: 0 to 7.95s is the drone flight over Marina Beach into the dusk skyline, 7.95 to 8.55s dissolves to the window shot, and everything after that is the earlier film. A 1.14x zoom eases back to the full frame between 11.5 and 12.3s, so the last frame still matches the hero.
+**`edit_intro.py` and `source/veo-source.mp4` no longer produce the current film.** They make the earlier version, so a rebuild from them would bring back the old opening. The current film was edited separately: 0 to 7.95s is the drone flight over Marina Beach into the dusk skyline, 7.95 to 8.55s dissolves to the window shot, and everything after that is the earlier film. A 1.14x zoom eases back to the full frame as the hero footage starts, so the last frame still matches the hero.
+
+The ending was then slowed with `slow_ending.py`, which took the film from 13.6 to 14.8s. From 8.5 to 12.3s it plays at 0.75x, and again from 13.4s until it eases back to full speed at the end. In between it runs at normal speed, because a window post crosses the IVB sign there and interpolated frames bend the letters. The first 8 seconds were not re-encoded.
 
 ## Animation loops
 
@@ -89,8 +91,8 @@ One: `.proj-modal`, only while a project is open and only with a mouse. Touch sc
 | --- | --- | --- |
 | All | `site.min.js`, `site.min.css` | 34KB and 9KB gzipped |
 | All | Google Fonts: Anton, DM Mono, Playfair Display, Syne | see PERF.md |
-| Intro, phone | `intro-film-m.mp4`, poster | 1.07MB, 21KB |
-| Intro, desktop | `intro-film.mp4`, poster | 2.92MB, 33KB |
+| Intro, phone | `intro-film-m.mp4`, poster | 1.09MB, 21KB |
+| Intro, desktop | `intro-film.mp4`, poster | 2.91MB, 33KB |
 | Hero loop, phone | `hero-loop-m.mp4`, poster | 0.30MB, 14KB |
 | Hero loop, desktop | `hero-loop.mp4`, poster | 0.67MB, 26KB |
 | Full intro with sound, phone | `hero-ivb-m.mp4` | 1.49MB, only on "Hear my 60s intro" |
