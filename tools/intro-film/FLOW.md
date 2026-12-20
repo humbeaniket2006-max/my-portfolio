@@ -39,6 +39,8 @@ Skip, Enter, Escape, errors and stalls start the hero at 0s with a 0.5s fade.
 
 The `-m` files are a 720x720 crop of the 1280x720 originals, starting at x=560. If you change the hero video or its framing, update the film and both crops.
 
+`hero-loop*.mp4` is the first 18.7s (562 frames) of `hero-ivb*.mp4`, copied without re-encoding and without sound, so every frame is identical. Cut it again if `hero-ivb` changes: `ffmpeg -i hero-ivb.mp4 -t 18.66 -an -c copy -movflags +faststart hero-loop.mp4`.
+
 ## Overlay lines
 
 From `LINES` in `js/preloader.js`, in film seconds. Each line starts fading 0.5s before its end time.
@@ -89,8 +91,10 @@ One: `.proj-modal`, only while a project is open and only with a mouse. Touch sc
 | All | Google Fonts: Anton, DM Mono, Playfair Display, Syne | see PERF.md |
 | Intro, phone | `intro-film-m.mp4`, poster | 1.07MB, 21KB |
 | Intro, desktop | `intro-film.mp4`, poster | 2.92MB, 33KB |
-| Hero, phone | `hero-ivb-m.mp4`, poster | 1.49MB, 14KB |
-| Hero, desktop | `hero-ivb.mp4`, poster | 2.79MB, 26KB |
+| Hero loop, phone | `hero-loop-m.mp4`, poster | 0.30MB, 14KB |
+| Hero loop, desktop | `hero-loop.mp4`, poster | 0.67MB, 26KB |
+| Full intro with sound, phone | `hero-ivb-m.mp4` | 1.49MB, only on "Hear my 60s intro" |
+| Full intro with sound, desktop | `hero-ivb.mp4` | 2.79MB, only on "Hear my 60s intro" |
 | Nav | `logo.webp`, `logo-black.webp` | 2KB each |
 | Work | `me-cutout-480.webp` or `me-cutout.webp` | 31KB or 72KB |
 | Work | 24 posters, 480px or 720px wide, lazy | 640KB or 1MB for all 24 |
