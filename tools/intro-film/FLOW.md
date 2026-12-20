@@ -10,7 +10,7 @@ What happens, in order:
 
 1. `index.html` arrives with the critical CSS inlined (variables, base, preloader, hero). The rest (`css/site.min.css`) and Google Fonts load without blocking.
 2. A small boot script right after `#plfilm` picks the video size once (900px or narrower adds `is-m` to `<html>` and uses the `-m` files). If the film should not play it adds `no-intro` and downloads nothing for it. Otherwise it loads the poster and starts the film download.
-3. `js/site.min.js` runs `runPreloader()`. Meanwhile it waits for the stylesheet, then fills the marquees, Journey, Skills, Awards, Contact, project modal and gallery, one idle slice each.
+3. `js/site.min.js` runs `runPreloader()`. Meanwhile it waits for the stylesheet, then fills the marquees, Journey, Skills, Awards, Contact, the project modal and the six featured projects, one idle slice each. The zero-gravity gallery is built only when "See all 24 projects" is pressed.
 4. Once the intro has ended and the sections exist, it starts the nav state, hero parallax and sound button, then reveals, About counters and the animation sleeper.
 5. After the page `load` event, when idle: project schema and Google Analytics.
 
@@ -59,7 +59,7 @@ The caption shows from 0.5 to 2.6. The letterbox bars slide away at 12.2.
 | --- | --- | --- |
 | Film overlay, `preloader.js` | Film starts playing | Intro ends |
 | Hero parallax, `hero-parallax.js` | Pointer moves over the hero (mouse only) | Layers settle, or hero leaves the screen |
-| Work gallery, `project-gallery.js` | Stage is on screen or is used (mouse only) | Off screen, tab hidden, or at rest about 9s after the last input |
+| Work gallery, `project-gallery.js` | It has been opened, and the stage is on screen or is used (mouse only) | Off screen, tab hidden, a project pop-up is open, or at rest about 9s after the last input |
 | Tool tilt, `tool-tilt.js` | Pointer enters a tool tile | Tile settles |
 | About counters, `about-stats.js` | Tiles come into view, once | Count finishes |
 | Nav and progress bar, `nav.js` | Scroll, one frame at a time | Same frame |
