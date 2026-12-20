@@ -36,6 +36,14 @@
   .h-sub{font-size:10px;line-height:1.5}
   .h-btn{padding:10px 15px;gap:7px}
   .h-btns{justify-content:flex-start;gap:8px}
+  .h-actions .scroll-cue{display:none}
+}
+/* Short phones: two rows of buttons, so the name shrinks to stay off the TV */
+@media(max-width:600px) and (min-height:501px) and (max-height:720px){
+  .h-title{font-size:40px}
+  .h-content{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  .h-bot{margin-top:8px;gap:8px}
+  .h-location{margin-top:0}
 }
 @media(max-width:340px){.h-btn{padding:10px 11px;letter-spacing:.02em;white-space:nowrap}}
 /* Landscape phones: compact, TV on the right, copy bottom left */
