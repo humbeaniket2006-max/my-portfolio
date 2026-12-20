@@ -9,7 +9,7 @@ Sections, top to bottom: preloader film (`#preloader`, fixed on top, `body.loadi
 What happens, in order:
 
 1. `index.html` arrives with the critical CSS inlined (variables, base, preloader, hero). The rest (`css/site.min.css`) and Google Fonts load without blocking.
-2. A small boot script right after `#plfilm` picks the video size once (900px or narrower adds `is-m` to `<html>` and uses the `-m` files). If the film should not play it adds `no-intro` and downloads nothing for it. Otherwise it loads the poster and starts the film download.
+2. A small boot script right after `#plfilm` picks the video size once (900px or narrower adds `is-m` to `<html>` and uses the `-m` files). Every video and poster URL ends in `?v=` plus a hash of the file. `npm run build` updates those, so run it after changing anything in `assets/video`. If the film should not play it adds `no-intro` and downloads nothing for it. Otherwise it loads the poster and starts the film download.
 3. `js/site.min.js` runs `runPreloader()`. Meanwhile it waits for the stylesheet, then fills the marquees, Journey, Skills, Awards, Contact, the project modal and the six featured projects, one idle slice each. The zero-gravity gallery is built only when "See all 24 projects" is pressed.
 4. Once the intro has ended and the sections exist, it starts the nav state, hero parallax and sound button, then reveals, About counters and the animation sleeper.
 5. After the page `load` event, when idle: project schema and Google Analytics.
