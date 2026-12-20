@@ -11,6 +11,9 @@ const slug = p => (p.image || '').split('/').pop().replace(/-720\.webp$|\.webp$/
 // New poster thumbnails live in assets/images/work/thumbs/<slug>.webp (exported from Canva, 960x540).
 // Until a file exists there, the card falls back to the project's current image.
 const REST_MS = 9000;
+const PERSPECTIVE = 1500;     // .zg-stage in css/gallery.css
+const BEHIND = -60;           // cards stay behind the photo, which sits at depth 0
+const BOB = 22;
 const thumbOf = p => p.thumb || `assets/images/work/thumbs/${slug(p)}.webp`;
 
 const srcset = p => p.thumb || !slug(p) ? '' : ` srcset="${[480, 720].map(w => `assets/images/work/thumbs/${slug(p)}-${w}.webp ${w}w`).join(', ')}" sizes="(max-width:760px) min(60vw,280px), (pointer:coarse) 280px, 170px"`;
@@ -24,6 +27,7 @@ export function initProjectGallery() {
   const nowTitle = document.getElementById('zgNow');
   const toggle = document.getElementById('zgGravity');
   const core = document.getElementById('zgCore');
+  const view = document.getElementById('zgView');
   if (!stage || !orbit || !holder) return;
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -40,6 +44,7 @@ export function initProjectGallery() {
   let raf = 0, last = performance.now(), visible = false, front = -1;
   let clock = 0, energy = 1, restAt = 0; // drift time, how awake the drift is (0-1), when to settle
   let rect = null, stageW = 0, stageH = 0;
+  let safeTop = 0, safeBottom = 0, cardH = 0; // cards stay between the nav and the bottom bar
 
   function flat() { return reduce.matches || narrow.matches; }
 
@@ -98,15 +103,24 @@ export function initProjectGallery() {
 
   // Stage position, measured once per scroll or resize instead of on every move.
   function bounds() { return rect || (rect = stage.getBoundingClientRect()); }
+  function measure() {
+    stageW = stage.clientWidth; stageH = stage.clientHeight; rect = null;
+    if (flat()) return;
+    // How far the fixed nav reaches into the stage when the stage's bottom edge meets the window's.
+    safeTop = Math.max(0, document.getElementById('nav').offsetHeight - Math.max(0, innerHeight - stageH)) + 8;
+    safeBottom = view.parentElement.offsetTop + view.offsetTop - 8;
+    cardH = cards[0] ? cards[0].offsetHeight : 0;
+  }
   function wake() { restAt = performance.now() + REST_MS; if (!raf) start(); }
 
-  function angleOf(i) { return (i / items.length) * Math.PI * 2; }
+  // More than 8 cards: alternate cards on a row above the head (-1) and a row at the feet (1).
+  // Fewer: one row (0), also at the feet. The two rows are turned apart so their cards never line up.
+  function rowOf(i) { return items.length > 8 ? (i % 2 ? 1 : -1) : 0; }
+  function angleOf(i) { return (i / items.length) * Math.PI * 2 + rowOf(i) * 0.2; }
 
   function spinTo(i) {
     // Shortest turn that brings card i to the front (angle 0).
-    const band = items.length > 8 ? i % 3 : 1;
-    let want = -(angleOf(i) + (band - 1) * 0.35);
-    let d = ((want - rot) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
+    const d = ((-angleOf(i) - rot) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
     target = rot + d;
     vel = 0;
     wake();
@@ -118,8 +132,7 @@ export function initProjectGallery() {
     // The card closest to angle 0 is the one "in front".
     let best = 0, bestD = 9;
     for (let i = 0; i < items.length; i++) {
-      const band = items.length > 8 ? i % 3 : 1;
-      const a = angleOf(i) + rot + (band - 1) * 0.35;
+      const a = angleOf(i) + rot;
       const d = Math.abs(Math.atan2(Math.sin(a), Math.cos(a)));
       if (d < bestD) { bestD = d; best = i; }
     }
@@ -135,33 +148,41 @@ export function initProjectGallery() {
   function layout(t, dt) {
     const w = stageW, h = stageH;
     const R = Math.min(w * 0.43, 640);
-    const ringH = Math.min(h * 0.27, 215);
-    const bands = items.length > 8 ? 3 : 1;
+    const ringH = Math.min(h * 0.33, 280);
+    const tilt = Math.sin(tiltX * Math.PI / 180);
     for (let i = 0; i < cards.length; i++) {
       const s = state[i];
-      const band = bands === 3 ? i % 3 : 1;
-      // Stagger the bands so cards above and below never line up.
-      const a = angleOf(i) + rot + (band - 1) * 0.35;
+      const row = rowOf(i);
+      const a = angleOf(i) + rot;
       const r = R * (zeroG ? s.depth : 1);
-      const x = Math.sin(a) * r;
       // Push the ring back so the front cards are not blown up by perspective.
-      const z = Math.cos(a) * r - r * 0.6;
-      const bob = zeroG ? Math.sin(t * 0.0006 * s.drift + s.phase) * 22 : 0;
+      const z0 = Math.cos(a) * r - r * 0.6;
+      // Front cards pass behind the photo, scaled up so they look as near as they did in front of it.
+      const z = Math.min(z0, BEHIND);
+      const size = (PERSPECTIVE - z) / (PERSPECTIVE - z0);
+      const x = Math.sin(a) * r * size;
+      const bob = zeroG ? Math.sin(t * 0.0006 * s.drift + s.phase) * BOB : 0;
       // Top-row cards rise as they pass the middle, so they float over the head and never cover the face.
-      const lift = bands === 3 && band === 0 && Math.cos(a) > 0 ? Math.max(0, Math.cos(Math.min(Math.abs(x) / (w * 0.2), 1) * Math.PI) * 0.5 + 0.5) * h * 0.08 : 0;
-      const yRow = (zeroG ? s.yOff * ringH * 0.7 : 0) * (1 - lift / (h * 0.08));
-      const y = (band - 1) * ringH + yRow + bob * (lift ? 0.5 : 1) - lift;
+      const lift = row < 0 && Math.cos(a) > 0 ? Math.max(0, Math.cos(Math.min(Math.abs(x) / (w * 0.2), 1) * Math.PI) * 0.5 + 0.5) * h * 0.08 : 0;
+      const rise = lift / (h * 0.08);
+      const yRow = (zeroG ? s.yOff * ringH * 0.7 : 0) * (1 - rise);
+      // Keep the card, at the size perspective draws it, clear of the nav and the bottom bar.
+      const k = PERSPECTIVE / (PERSPECTIVE - z);
+      const half = (cardH / 2 + 8) * k * size;
+      const at = screenY => (screenY - h * 0.42) / k + h * 0.42 + z * tilt - h * 0.48;
+      const rest = Math.max(at(safeTop + half) + BOB, Math.min(at(safeBottom - half) - BOB, (row < 0 ? -0.78 : 1) * ringH + yRow - lift));
+      const y = rest + bob * (1 - rise * 0.5);
       const rz = zeroG ? Math.sin(t * 0.0004 * s.drift + s.phase) * 5 * s.tumble : 0;
       const ry = -Math.sin(a) * 30;
       const near = (Math.cos(a) + 1) / 2; // 0 back, 1 front
       const el = cards[i];
-      el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg)`;
-      el.style.opacity = (0.12 + near * 0.88).toFixed(2); // far cards nearly vanish, which keeps the scene calm
-      // Both of these repaint, so they change in steps, and only when the step changes.
+      el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg) scale(${size.toFixed(3)})`;
+      el.style.opacity = Math.max(0, (near - 0.4) / 0.6).toFixed(2); // the back half is hidden, which keeps the scene calm
+      const off = near < 0.45; // a hidden card must not catch clicks
+      if (s.off !== off) { s.off = off; el.style.pointerEvents = off ? 'none' : ''; }
+      // This repaints, so it changes in steps, and only when the step changes.
       const depth = Math.round(near * 40);
       if (s.depthNow !== depth) { s.depthNow = depth; el.style.zIndex = String(depth); }
-      const soft = near < 0.12 ? 2 : near < 0.3 ? 1 : 0;
-      if (s.soft !== soft) { s.soft = soft; el.style.filter = soft ? `blur(${soft}px)` : ''; }
     }
     orbit.style.transform = `rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
     if (core) core.style.transform = `translate3d(-50%,calc(-50% + ${(zeroG ? Math.sin(t * 0.0008) * 10 : 0).toFixed(1)}px),0) rotateY(${(-tiltY).toFixed(2)}deg)`;
@@ -197,7 +218,8 @@ export function initProjectGallery() {
     raf = 0;
     if (flat()) {
       orbit.style.transform = '';
-      cards.forEach(c => { c.style.transform = ''; c.style.opacity = ''; c.style.filter = ''; c.style.zIndex = ''; });
+      cards.forEach(c => { c.style.transform = ''; c.style.opacity = ''; c.style.pointerEvents = ''; c.style.zIndex = ''; });
+      state.forEach(s => { s.off = s.depthNow = undefined; });
       return;
     }
     if (!visible || document.hidden) return;
@@ -248,7 +270,7 @@ export function initProjectGallery() {
     wake();
   });
 
-  document.getElementById('zgView').addEventListener('click', () => { if (items[front]) openProject(items[front], items); });
+  view.addEventListener('click', () => { if (items[front]) openProject(items[front], items); });
 
   /* ---------- filters ---------- */
   const buttons = document.querySelectorAll('#proj-wrapper .filter-btn');
@@ -274,13 +296,15 @@ export function initProjectGallery() {
     if (visible) wake(); else { cancelAnimationFrame(raf); raf = 0; }
   }).observe(stage);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) wake(); });
-  new ResizeObserver(() => { stageW = stage.clientWidth; stageH = stage.clientHeight; rect = null; if (visible) wake(); }).observe(stage);
+  const resized = () => { measure(); if (visible) wake(); };
+  new ResizeObserver(resized).observe(stage);
+  addEventListener('resize', resized); // the window can change while the stage is at its height limit
 
-  const relayout = () => { stage.classList.toggle('zg-flat', flat()); start(); };
+  const relayout = () => { stage.classList.toggle('zg-flat', flat()); measure(); start(); };
   reduce.addEventListener('change', relayout);
   narrow.addEventListener('change', relayout);
 
   build();
-  stageW = stage.clientWidth; stageH = stage.clientHeight;
+  measure();
   if (!flat()) layout(0, 0); // a correct still frame before the loop first runs
 }
