@@ -14,7 +14,7 @@ What happens, in order:
 4. Once the intro has ended and the sections exist, it starts the nav state, hero parallax and sound button, then reveals, About counters and the animation sleeper.
 5. After the page `load` event, when idle: project schema and Google Analytics.
 
-The film is skipped when: it was seen this session (`intro-seen` in sessionStorage), reduced motion is on, data saver is on, or the browser reports a 2g or 3g connection.
+The film is skipped when: it has been seen before (`intro-seen` in localStorage; "Replay intro" in the footer clears it), reduced motion is on, data saver is on, or the browser reports a 2g or 3g connection.
 
 ## What runPreloader(onDone) does
 
