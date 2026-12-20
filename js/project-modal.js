@@ -87,12 +87,14 @@ function render(project) {
 export function openProject(project, from) {
   list = Array.isArray(from) && from.includes(project) ? from : projects;
   current = Math.max(0, list.indexOf(project));
-  if (!modal.classList.contains('open')) lastFocus = document.activeElement;
+  const opening = !modal.classList.contains('open');
+  if (opening) lastFocus = document.activeElement;
   render(project);
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   document.body.classList.add('proj-modal-lock');
   closeButton.focus({ preventScroll: true });
+  if (opening) document.dispatchEvent(new Event('project:open'));
 }
 
 function step(dir) {
@@ -128,6 +130,7 @@ function closeProject() {
   modal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('proj-modal-lock');
   visual.innerHTML = '';
+  document.dispatchEvent(new Event('project:close'));
   if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
 }
 
