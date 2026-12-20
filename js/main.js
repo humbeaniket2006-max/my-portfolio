@@ -4,7 +4,6 @@ import { renderSkills } from './skills.js';
 import { renderAwards } from './awards.js';
 import { renderContact } from './contact.js';
 import { initProjectModal } from './project-modal.js';
-import { initProjectGallery } from './project-gallery.js';
 import { initFeatured } from './featured.js';
 import { addProjectSchema } from './project-schema.js';
 import { initToolTilt } from './tool-tilt.js';
@@ -31,7 +30,7 @@ const styled = new Promise(resolve => {
 // single task holds up the film or the first tap.
 const jobs = [
   initMobileNav, renderMarquees, renderJourney, renderSkills, renderAwards, renderContact,
-  initProjectModal, initFeatured, initProjectGallery,
+  initProjectModal, initFeatured,
 ];
 const ready = styled.then(() => new Promise(resolve => {
   (function next() {

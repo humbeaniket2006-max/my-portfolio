@@ -9,8 +9,8 @@ Sections, top to bottom: preloader film (`#preloader`, fixed on top, `body.loadi
 What happens, in order:
 
 1. `index.html` arrives with the critical CSS inlined (variables, base, preloader, hero). The rest (`css/site.min.css`) and Google Fonts load without blocking.
-2. A small boot script right after `#plfilm` picks the video size once (900px or narrower adds `is-m` to `<html>` and uses the `-m` files). If the film should not play it adds `no-intro` and downloads nothing for it. Otherwise it loads the poster and starts the film download.
-3. `js/site.min.js` runs `runPreloader()`. Meanwhile it waits for the stylesheet, then fills the marquees, Journey, Skills, Awards, Contact, project modal and gallery, one idle slice each.
+2. A small boot script right after `#plfilm` picks the video size once (900px or narrower adds `is-m` to `<html>` and uses the `-m` files). Every video and poster URL ends in `?v=` plus a hash of the file. `npm run build` updates those, so run it after changing anything in `assets/video`. If the film should not play it adds `no-intro` and downloads nothing for it. Otherwise it loads the poster and starts the film download.
+3. `js/site.min.js` runs `runPreloader()`. Meanwhile it waits for the stylesheet, then fills the marquees, Journey, Skills, Awards, Contact, the project modal and the six featured projects, one idle slice each. The zero-gravity gallery is built only when "See all 24 projects" is pressed.
 4. Once the intro has ended and the sections exist, it starts the nav state, hero parallax and sound button, then reveals, About counters and the animation sleeper.
 5. After the page `load` event, when idle: project schema and Google Analytics.
 
@@ -39,6 +39,8 @@ Skip, Enter, Escape, errors and stalls start the hero at 0s with a 0.5s fade.
 
 The `-m` files are a 720x720 crop of the 1280x720 originals, starting at x=560. If you change the hero video or its framing, update the film and both crops.
 
+`hero-loop*.mp4` is the first 18.7s (562 frames) of `hero-ivb*.mp4`, copied without re-encoding and without sound, so every frame is identical. Cut it again if `hero-ivb` changes: `ffmpeg -i hero-ivb.mp4 -t 18.66 -an -c copy -movflags +faststart hero-loop.mp4`.
+
 ## Overlay lines
 
 From `LINES` in `js/preloader.js`, in film seconds. Each line starts fading 0.5s before its end time.
@@ -47,11 +49,13 @@ From `LINES` in `js/preloader.js`, in film seconds. Each line starts fading 0.5s
 | --- | --- | --- | --- |
 | Welcome. | 0.6 | 2.6 | Marina Beach shoreline |
 | I'm Aniket Humbe. | 3.0 | 5.2 | Rising from the beach toward the city |
-| I build MCP servers and AI agents. | 8.77 | 11.53 | Dusk, through the window |
+| I build MCP servers and AI agents. | 8.79 | 12.43 | Dusk, through the window |
 
-The caption shows from 0.5 to 2.6. The letterbox bars slide away at 12.2.
+The caption shows from 0.5 to 2.6. The letterbox bars slide away at 13.4, 1.4s before the end.
 
-**`edit_intro.py` and `source/veo-source.mp4` no longer produce the current film.** They make the earlier version, so a rebuild from them would bring back the old opening. The current film was edited separately: 0 to 7.95s is the drone flight over Marina Beach into the dusk skyline, 7.95 to 8.55s dissolves to the window shot, and everything after that is the earlier film. A 1.14x zoom eases back to the full frame between 11.5 and 12.3s, so the last frame still matches the hero.
+**`edit_intro.py` and `source/veo-source.mp4` no longer produce the current film.** They make the earlier version, so a rebuild from them would bring back the old opening. The current film was edited separately: 0 to 7.95s is the drone flight over Marina Beach into the dusk skyline, 7.95 to 8.55s dissolves to the window shot, and everything after that is the earlier film. A 1.14x zoom eases back to the full frame as the hero footage starts, so the last frame still matches the hero.
+
+The ending was then slowed with `slow_ending.py`, which took the film from 13.6 to 14.8s. From 8.5 to 12.3s it plays at 0.75x, and again from 13.4s until it eases back to full speed at the end. In between it runs at normal speed, because a window post crosses the IVB sign there and interpolated frames bend the letters. The first 8 seconds were not re-encoded.
 
 ## Animation loops
 
@@ -59,7 +63,7 @@ The caption shows from 0.5 to 2.6. The letterbox bars slide away at 12.2.
 | --- | --- | --- |
 | Film overlay, `preloader.js` | Film starts playing | Intro ends |
 | Hero parallax, `hero-parallax.js` | Pointer moves over the hero (mouse only) | Layers settle, or hero leaves the screen |
-| Work gallery, `project-gallery.js` | Stage is on screen or is used (mouse only) | Off screen, tab hidden, or at rest about 9s after the last input |
+| Work gallery, `project-gallery.js` | It has been opened, and the stage is on screen or is used (mouse only) | Off screen, tab hidden, a project pop-up is open, or at rest about 9s after the last input |
 | Tool tilt, `tool-tilt.js` | Pointer enters a tool tile | Tile settles |
 | About counters, `about-stats.js` | Tiles come into view, once | Count finishes |
 | Nav and progress bar, `nav.js` | Scroll, one frame at a time | Same frame |
@@ -87,10 +91,12 @@ One: `.proj-modal`, only while a project is open and only with a mouse. Touch sc
 | --- | --- | --- |
 | All | `site.min.js`, `site.min.css` | 34KB and 9KB gzipped |
 | All | Google Fonts: Anton, DM Mono, Playfair Display, Syne | see PERF.md |
-| Intro, phone | `intro-film-m.mp4`, poster | 1.07MB, 21KB |
-| Intro, desktop | `intro-film.mp4`, poster | 2.92MB, 33KB |
-| Hero, phone | `hero-ivb-m.mp4`, poster | 1.49MB, 14KB |
-| Hero, desktop | `hero-ivb.mp4`, poster | 2.79MB, 26KB |
+| Intro, phone | `intro-film-m.mp4`, poster | 1.09MB, 21KB |
+| Intro, desktop | `intro-film.mp4`, poster | 2.91MB, 33KB |
+| Hero loop, phone | `hero-loop-m.mp4`, poster | 0.30MB, 14KB |
+| Hero loop, desktop | `hero-loop.mp4`, poster | 0.67MB, 26KB |
+| Full intro with sound, phone | `hero-ivb-m.mp4` | 1.49MB, only on "Hear my 60s intro" |
+| Full intro with sound, desktop | `hero-ivb.mp4` | 2.79MB, only on "Hear my 60s intro" |
 | Nav | `logo.webp`, `logo-black.webp` | 2KB each |
 | Work | `me-cutout-480.webp` or `me-cutout.webp` | 31KB or 72KB |
 | Work | 24 posters, 480px or 720px wide, lazy | 640KB or 1MB for all 24 |

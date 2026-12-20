@@ -1,5 +1,5 @@
 // Intro film: a generated drone flight over Marina Beach and Chennai, edited to
-// ~13.6s, that flies through a window into the IVB lounge. It ends on the hero video itself
+// 14.8s, that flies through a window into the IVB lounge. It ends on the hero video itself
 // (framed like #hImg), so at the end the hero video is cued
 // to HERO_CUE and the overlay is removed with no visible cut.
 // See tools/intro-film/FLOW.md.
@@ -9,14 +9,14 @@ const SEEN_KEY = 'intro-seen';
 const HERO_CUE = 1.6;          // the film's last frame is the hero at 1.57s; this is the next one
 
 // Overlay timings, in film seconds. Shots: Chennai shoreline and skyline 0-7.95,
-// dissolve to the window 7.95-8.55, dive through the window 8.55-11.6, real hero 11.6-13.6.
-const CUES = { capIn: 0.5, capOut: 2.6, barsOff: 12.2 };
+// dissolve to the window 7.95-8.55, slowed dive through the window 8.55-12.6, real hero 12.6-14.8.
+const CUES = { capIn: 0.5, capOut: 2.6, barsOff: 13.4 };
 const LINES = [
   { text: 'Welcome.', t0: 0.6, t1: 2.6 },
   { text: "I'm Aniket Humbe.", t0: 3.0, t1: 5.2, em: true },
-  { text: 'I build MCP servers and AI agents.', t0: 8.77, t1: 11.53, em: true, glow: true },
+  { text: 'I build MCP servers and AI agents.', t0: 8.79, t1: 12.43, em: true, glow: true },
 ];
-const FILM_LENGTH = 13.63;
+const FILM_LENGTH = 14.8;
 const BUFFER_AHEAD = 3;        // seconds buffered before the film starts
 const NUDGE_AT = 1500;         // ms after navigation: call play() even if the browser buffers lazily (iOS)
 const START_BY = 2500;         // ms after navigation: not playing yet, so go straight in

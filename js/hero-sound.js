@@ -1,6 +1,7 @@
-// Hero video plays muted (browsers block autoplay with sound).
-// This button lets a visitor restart the intro with sound, and mutes it again
-// when they scroll away from the hero.
+// The hero plays a short silent loop. This button swaps in the full intro, starts it
+// with sound, and mutes it again when the visitor scrolls away from the hero.
+import { HERO_FULL, HERO_SRC } from './media.js';
+
 export function initHeroSound() {
   const video = document.getElementById('hImg');
   const btn = document.getElementById('hSound');
@@ -14,10 +15,15 @@ export function initHeroSound() {
 
   btn.addEventListener('click', () => {
     if (video.muted) {
+      if (!video.src.endsWith(HERO_FULL)) video.src = HERO_FULL;
       video.muted = false;
       video.currentTime = 0;
       const p = video.play();
-      if (p && p.catch) p.catch(() => { video.muted = true; setState(false); });
+      if (p && p.catch) p.catch(() => {
+        video.muted = true;
+        setState(false);
+        if (video.error) { video.src = HERO_SRC; video.play().catch(() => {}); } // full intro did not load: back to the loop
+      });
       setState(true);
     } else {
       video.muted = true;
