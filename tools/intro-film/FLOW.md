@@ -47,7 +47,7 @@ From `LINES` in `js/preloader.js`, in film seconds. Each line starts fading 0.5s
 | --- | --- | --- | --- |
 | Welcome. | 0.6 | 2.6 | Marina Beach shoreline |
 | I'm Aniket Humbe. | 3.0 | 5.2 | Rising from the beach toward the city |
-| Come on in. | 8.77 | 11.53 | Dusk, through the window |
+| I build MCP servers and AI agents. | 8.77 | 11.53 | Dusk, through the window |
 
 The caption shows from 0.5 to 2.6. The letterbox bars slide away at 12.2.
 

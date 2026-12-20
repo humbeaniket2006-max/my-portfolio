@@ -14,7 +14,7 @@ const CUES = { capIn: 0.5, capOut: 2.6, barsOff: 12.2 };
 const LINES = [
   { text: 'Welcome.', t0: 0.6, t1: 2.6 },
   { text: "I'm Aniket Humbe.", t0: 3.0, t1: 5.2, em: true },
-  { text: 'Come on in.', t0: 8.77, t1: 11.53, em: true },
+  { text: 'I build MCP servers and AI agents.', t0: 8.77, t1: 11.53, em: true },
 ];
 const FILM_LENGTH = 13.63;
 const BUFFER_AHEAD = 3;        // seconds buffered before the film starts
@@ -26,7 +26,6 @@ export function runPreloader(onDone) {
   const html = document.documentElement;
   const root = document.getElementById('preloader');
   const film = document.getElementById('plfilm');
-  const count = document.getElementById('plcount');
   const skip = document.getElementById('plskip');
   const cap = document.getElementById('plcap');
   const linesBox = document.getElementById('pllines');
@@ -114,9 +113,6 @@ export function runPreloader(onDone) {
     });
     root.classList.toggle('pl-bars-off', t >= CUES.barsOff);
     shade.style.opacity = Math.min(1, Math.max(0, (t - (length - 1.4)) / 1.1)).toFixed(3);
-    const n = String(Math.max(0, Math.round(99 * (1 - t / length))));
-    if (count.textContent !== n) count.textContent = n;
-    count.classList.toggle('out', t >= length - 0.6);
   }
 
   function buildLine(l) {
