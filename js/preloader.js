@@ -22,6 +22,15 @@ const NUDGE_AT = 1500;         // ms after navigation: call play() even if the b
 const START_BY = 2500;         // ms after navigation: not playing yet, so go straight in
 const STALL_MS = 1500;         // film frozen this long: fade to the hero
 
+// "Replay intro" in the footer: forget that the film was seen and start again from the top.
+export function initReplay() {
+  document.getElementById('replayIntro').addEventListener('click', () => {
+    try { localStorage.removeItem(SEEN_KEY); sessionStorage.removeItem(SEEN_KEY); } catch (e) {}
+    history.scrollRestoration = 'manual';
+    location.replace(location.pathname + location.search);
+  });
+}
+
 export function runPreloader(onDone) {
   const html = document.documentElement;
   const root = document.getElementById('preloader');
@@ -35,7 +44,7 @@ export function runPreloader(onDone) {
   let done = false, leaving = false, raf = 0, started = false, asked = false;
   let hero = null, lastT = -1, movedAt = 0;
 
-  // The boot script has already decided: seen this session, reduced motion,
+  // The boot script has already decided: seen before, reduced motion,
   // data saver or a 2g/3g connection all go straight in.
   if (html.classList.contains('no-intro') && !testMode) { finish(); return; }
 
@@ -143,7 +152,8 @@ export function runPreloader(onDone) {
     cancelAnimationFrame(raf);
     clearTimeout(nudge);
     clearTimeout(giveUp);
-    try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
+    // Seen for good once it has played. If it never started, only skip it for this visit.
+    try { (started ? localStorage : sessionStorage).setItem(SEEN_KEY, '1'); } catch (e) {}
     film.pause();
     if (!seamless) {
       hero = loadHero();

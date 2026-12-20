@@ -8,7 +8,7 @@ import { initFeatured } from './featured.js';
 import { addProjectSchema } from './project-schema.js';
 import { initToolTilt } from './tool-tilt.js';
 import { initMobileNav, initNavScrollState } from './nav.js';
-import { runPreloader } from './preloader.js';
+import { initReplay, runPreloader } from './preloader.js';
 import { initHeroParallax } from './hero-parallax.js';
 import { initReveals } from './reveals.js';
 import { initAboutStats } from './about-stats.js';
@@ -51,6 +51,7 @@ Promise.all([ready, opened]).then(() => {
   initNavScrollState();
   initHeroParallax();
   initHeroSound();
+  initReplay();
   document.getElementById('footer-year').textContent = '© ' + new Date().getFullYear() + ' Aniket Humbe';
   idle(() => {
     initReveals();
