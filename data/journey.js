@@ -7,7 +7,7 @@ const PINEOS = '<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 L25 1
 
 export const experience = [
   { dates: 'Aug 2026 – Nov 2026', title: 'Product Marketing Intern', org: 'Hexalog', logo: { svg: HEXALOG, bg: '#f3efff' }, summary: 'Built internal tools with MCP servers, Python and FastAPI, and connected Freshsales, Freshdesk, WhatsApp Business and Meta to them. Also ran SEO, AEO and GEO audits for an AI-led cross-border logistics company.' },
-  { dates: 'Jun 2026 – Present', title: 'Co-Founder &amp; CTO', org: 'INHAUS Coffee', logo: { src: 'assets/images/logos/inhaus.webp', bg: '#fbf3ea' }, summary: 'Built the D2C coffee store from concept to launch. It now brings in Rs. 65K+ a month.' },
+  { dates: 'Jun 2026 – Jul 2026', title: 'Co-Founder &amp; CTO', org: 'INHAUS Coffee', logo: { src: 'assets/images/logos/inhaus.webp', bg: '#fbf3ea' }, summary: 'Built the D2C coffee store from concept to launch. It now brings in Rs. 65K+ a month.' },
   { dates: 'Apr 2026 – Jul 2026', title: 'Product Intern', org: 'PineOS.AI', logo: { svg: PINEOS, bg: '#14111f' }, summary: 'Built the CareCore MVP, which helped secure a client deal, and the AEO/GEO Sales Agent, which cut prospect research from 4 hours to under 10 minutes.', certificate: { label: 'View Certificate ↗', href: 'assets/images/certs/pineos-product-intern.webp' } },
   { dates: 'Apr 2024 – Aug 2024', title: 'District Fellow', org: 'FLAME University', logo: { mono: 'F' }, summary: 'Field research across 50+ rural villages, qualitative data collection and reporting.', certificate: { label: 'View Certificate ↗', href: 'assets/images/certs/flame-district-fellowship.webp' } }
 ];
