@@ -12,7 +12,6 @@ import { initReplay, runPreloader } from './preloader.js';
 import { initHeroParallax } from './hero-parallax.js';
 import { initReveals } from './reveals.js';
 import { initAboutStats } from './about-stats.js';
-import { initHeroSound } from './hero-sound.js';
 import { initSleep } from './sleep.js';
 import { initAnalytics } from './analytics.js';
 import { idle, whenNear } from './helpers.js';
@@ -50,7 +49,6 @@ const opened = new Promise(resolve => {
 Promise.all([ready, opened]).then(() => {
   initNavScrollState();
   initHeroParallax();
-  initHeroSound();
   initReplay();
   document.getElementById('footer-year').textContent = '© ' + new Date().getFullYear() + ' Aniket Humbe';
   idle(() => {

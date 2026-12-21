@@ -1,5 +1,6 @@
-// Zero-gravity work gallery: project thumbnails orbit a centre slot (your cut-out)
-// in 3D. Drag or use the arrow keys to spin, click a card to open its details.
+// Zero-gravity work gallery: project posters wind down a two-turn spiral around a centre
+// slot (your cut-out) in 3D: over the head on the first turn, past the feet on the second.
+// It opens with the twelve picks (pick: 1 to 12 in data/projects.js), six or seven of them in view at once. Drag or use the arrow keys to spin, click a card to open its details.
 // Touch screens and reduced-motion visitors get a flat swipe strip of the same cards.
 // The 3D loop runs only while the stage is on screen and has something to do: after
 // REST_MS without a pointer or key the drift eases to a stop until the next visit.
@@ -18,7 +19,9 @@ const HOLD_MS = 3000;         // the orbit stays still this long after a project
 const BOB = 22;
 const thumbOf = p => p.thumb || `assets/images/work/thumbs/${slug(p)}.webp`;
 
-const srcset = p => p.thumb || !slug(p) ? '' : ` srcset="${[480, 720].map(w => `assets/images/work/thumbs/${slug(p)}-${w}.webp ${w}w`).join(', ')}" sizes="(max-width:760px) min(60vw,280px), (pointer:coarse) 280px, 170px"`;
+const srcset = p => p.thumb || !slug(p) ? '' : ` srcset="${[480, 720].map(w => `assets/images/work/thumbs/${slug(p)}-${w}.webp ${w}w`).join(', ')}" sizes="(max-width:760px) min(60vw,280px), (pointer:coarse) 280px, 230px"`;
+const picks = projects.filter(p => p.pick).sort((a, b) => a.pick - b.pick);
+const inGroup = group => group === 'Picks' ? picks : projects.filter(p => p.group === group);
 
 export function initProjectGallery() {
   const stage = document.getElementById('zgStage');
@@ -35,7 +38,7 @@ export function initProjectGallery() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width:760px), (pointer:coarse)');
 
-  let items = projects.slice();
+  let items = picks;
   let cards = [];
   let state = [];            // per-card animated values
   let rot = 0, vel = 0.0009; // orbit angle and spin speed (radians per ms)
@@ -53,10 +56,9 @@ export function initProjectGallery() {
 
   function build() {
     holder.innerHTML = items.map((p, i) => {
-      const idx = projects.indexOf(p);
       return `<button class="zg-card" type="button" data-i="${i}" aria-label="Open ${esc(p.title)}">
         <img src="${esc(thumbOf(p))}"${srcset(p)} width="960" height="540" data-fallback="${esc(p.image || '')}" alt="" loading="lazy" decoding="async" draggable="false">
-        <span class="zg-num">${String(idx + 1).padStart(2, '0')}</span>
+        <span class="zg-num">${String(i + 1).padStart(2, '0')}</span>
       </button>`;
     }).join('');
     cards = Array.from(holder.children);
@@ -81,9 +83,9 @@ export function initProjectGallery() {
     state = items.map((_, i) => ({
       phase: Math.random() * Math.PI * 2,
       drift: 0.6 + Math.random() * 0.8,
-      yOff: (Math.random() - 0.5),
+      yOff: (Math.random() - 0.5) * 0.35,
       tumble: (Math.random() - 0.5) * 2,
-      depth: 0.82 + Math.random() * 0.3,
+      depth: 0.94 + Math.random() * 0.12,
     }));
     stage.classList.toggle('zg-flat', flat());
     updateFront(true);
@@ -115,14 +117,16 @@ export function initProjectGallery() {
   }
   function wake() { restAt = performance.now() + REST_MS; if (!raf) start(); }
 
-  // More than 8 cards: alternate cards on a row above the head (-1) and a row at the feet (1).
-  // Fewer: one row (0), also at the feet. The two rows are turned apart so their cards never line up.
-  function rowOf(i) { return items.length > 8 ? (i % 2 ? 1 : -1) : 0; }
-  function angleOf(i) { return (i / items.length) * Math.PI * 2 + rowOf(i) * 0.2; }
+  // The spiral is two turns long. place() says where on it card i is now, from -PI to 3 PI: the
+  // first turn faces the visitor at 0, the second at 2 PI. A card that reaches the end starts
+  // again at the top, which happens at the back, where cards are hidden.
+  const TURN = Math.PI * 2, LOOP = TURN * 2;
+  function angleOf(i) { return (i / items.length) * LOOP; }
+  function place(i) { return (((angleOf(i) + rot + Math.PI) % LOOP) + LOOP) % LOOP - Math.PI; }
 
   function spinTo(i) {
-    // Shortest turn that brings card i to the front (angle 0).
-    const d = ((-angleOf(i) - rot) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI;
+    // Shortest way that brings card i to the front of the lower turn.
+    const d = (((TURN - angleOf(i) - rot) % LOOP) + LOOP + TURN) % LOOP - TURN;
     target = rot + d;
     vel = 0;
     holdUntil = 0;
@@ -132,11 +136,10 @@ export function initProjectGallery() {
   function step(dir) { spinTo(((front < 0 ? 0 : front) + dir + items.length) % items.length); }
 
   function updateFront(force) {
-    // The card closest to angle 0 is the one "in front".
+    // The card nearest the front of the lower turn is the one "in front".
     let best = 0, bestD = 9;
     for (let i = 0; i < items.length; i++) {
-      const a = angleOf(i) + rot;
-      const d = Math.abs(Math.atan2(Math.sin(a), Math.cos(a)));
+      const d = Math.abs(place(i) - TURN);
       if (d < bestD) { bestD = d; best = i; }
     }
     if (best !== front || force) {
@@ -155,8 +158,9 @@ export function initProjectGallery() {
     const tilt = Math.sin(tiltX * Math.PI / 180);
     for (let i = 0; i < cards.length; i++) {
       const s = state[i];
-      const row = rowOf(i);
-      const a = angleOf(i) + rot;
+      const at0 = place(i);
+      const row = at0 < Math.PI ? -1 : 1;     // first turn over the head, second at the feet
+      const a = at0 + (row < 0 ? 0.42 : 0);   // turned apart, so the two turns never line up
       const r = R * (zeroG ? s.depth : 1);
       // Push the ring back so the front cards are not blown up by perspective.
       const z0 = Math.cos(a) * r - r * 0.6;
@@ -173,15 +177,15 @@ export function initProjectGallery() {
       const k = PERSPECTIVE / (PERSPECTIVE - z);
       const half = (cardH / 2 + 8) * k * size;
       const at = screenY => (screenY - h * 0.42) / k + h * 0.42 + z * tilt - h * 0.48;
-      const rest = Math.max(at(safeTop + half) + BOB, Math.min(at(safeBottom - half) - BOB, (row < 0 ? -0.78 : 1) * ringH + yRow - lift));
+      const rest = Math.max(at(safeTop + half) + BOB, Math.min(at(safeBottom - half) - BOB, ((row < 0 ? -0.72 : 0.86) + Math.sin(a) * 0.3) * ringH + yRow - lift));
       const y = rest + bob * (1 - rise * 0.5);
       const rz = zeroG ? Math.sin(t * 0.0004 * s.drift + s.phase) * 5 * s.tumble : 0;
       const ry = -Math.sin(a) * 30;
       const near = (Math.cos(a) + 1) / 2; // 0 back, 1 front
       const el = cards[i];
       el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg) scale(${size.toFixed(3)})`;
-      el.style.opacity = Math.max(0, (near - 0.4) / 0.6).toFixed(2); // the back half is hidden, which keeps the scene calm
-      const off = near < 0.45; // a hidden card must not catch clicks
+      el.style.opacity = Math.max(0, Math.min(1, (near - 0.45) / 0.15)).toFixed(2); // the back half is hidden, which keeps the scene calm
+      const off = near < 0.48; // a hidden card must not catch clicks
       if (s.off !== off) { s.off = off; el.style.pointerEvents = off ? 'none' : ''; }
       // This repaints, so it changes in steps, and only when the step changes.
       const depth = Math.round(near * 40);
@@ -295,11 +299,11 @@ export function initProjectGallery() {
   const buttons = document.querySelectorAll('#proj-wrapper .filter-btn');
   buttons.forEach(btn => {
     const group = btn.dataset.filter;
-    const n = group === 'All' ? projects.length : projects.filter(p => p.group === group).length;
+    const n = inGroup(group).length;
     btn.insertAdjacentHTML('beforeend', ` <sup>${n}</sup>`);
     btn.addEventListener('click', () => {
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      items = group === 'All' ? projects.slice() : projects.filter(p => p.group === group);
+      items = inGroup(group);
       rot = 0; target = null;
       stage.classList.add('zg-swap');
       setTimeout(() => { build(); start(); stage.classList.remove('zg-swap'); }, 220);
