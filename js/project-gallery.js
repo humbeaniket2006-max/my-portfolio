@@ -1,6 +1,6 @@
 // Zero-gravity work gallery: project posters wind down a two-turn spiral around a centre
 // slot (your cut-out) in 3D: over the head on the first turn, past the feet on the second.
-// It opens with the eight picks (pick: 1 to 8 in data/projects.js), and no filter shows more than ten. Drag or use the arrow keys to spin, click a card to open its details.
+// It opens with the twelve picks (pick: 1 to 12 in data/projects.js), six or seven of them in view at once. Drag or use the arrow keys to spin, click a card to open its details.
 // Touch screens and reduced-motion visitors get a flat swipe strip of the same cards.
 // The 3D loop runs only while the stage is on screen and has something to do: after
 // REST_MS without a pointer or key the drift eases to a stop until the next visit.
@@ -184,8 +184,8 @@ export function initProjectGallery() {
       const near = (Math.cos(a) + 1) / 2; // 0 back, 1 front
       const el = cards[i];
       el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg) scale(${size.toFixed(3)})`;
-      el.style.opacity = Math.max(0, Math.min(1, (near - 0.45) / 0.22)).toFixed(2); // the back half is hidden, which keeps the scene calm
-      const off = near < 0.45; // a hidden card must not catch clicks
+      el.style.opacity = Math.max(0, Math.min(1, (near - 0.45) / 0.15)).toFixed(2); // the back half is hidden, which keeps the scene calm
+      const off = near < 0.48; // a hidden card must not catch clicks
       if (s.off !== off) { s.off = off; el.style.pointerEvents = off ? 'none' : ''; }
       // This repaints, so it changes in steps, and only when the step changes.
       const depth = Math.round(near * 40);

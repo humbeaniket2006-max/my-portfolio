@@ -115,7 +115,7 @@ Open `/?introtest` and run `__intro.seek(7.3)` in the console. Use a server that
 
 ## The zero-gravity spiral
 
-Posters wind down a two-turn spiral: over the head, round the back (hidden), then past the feet. It opens with the eight projects that have `pick: 1` to `pick: 8` in `data/projects.js`. The three group filters cover all 24, and none has more than ten.
+Posters wind down a two-turn spiral: over the head, round the back (hidden), then past the feet. It opens with the twelve projects that have `pick: 1` to `pick: 12` in `data/projects.js`. The three group filters cover all 24, and none has more than ten.
 
 ## Texture
 
