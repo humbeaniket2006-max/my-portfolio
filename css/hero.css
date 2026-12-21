@@ -21,7 +21,6 @@
 .h-btn{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:12px 24px;border:1px solid rgb(var(--card-rgb)/.22);border-radius:var(--r-pill);font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgb(var(--card-rgb)/.9);background:rgb(var(--ink-rgb)/.55);transition:background .3s,border-color .3s,color .3s,transform .25s}
 .h-location{margin-top:6px;display:block}
 .h-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.h-sound{cursor:pointer;font:inherit;font-family:var(--mono);font-size:10px}
 
 /* Phones: the TV sits in the upper half, so the copy stays below it */
 @media(max-width:900px){

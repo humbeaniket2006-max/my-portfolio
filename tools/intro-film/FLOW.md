@@ -11,7 +11,7 @@ What happens, in order:
 1. `index.html` arrives with the critical CSS inlined (variables, base, preloader, hero). The rest (`css/site.min.css`) and Google Fonts load without blocking.
 2. A small boot script right after `#plfilm` picks the video size once (900px or narrower adds `is-m` to `<html>` and uses the `-m` files). Every video and poster URL ends in `?v=` plus a hash of the file. `npm run build` updates those, so run it after changing anything in `assets/video`. If the film should not play it adds `no-intro` and downloads nothing for it. Otherwise it loads the poster and starts the film download.
 3. `js/site.min.js` runs `runPreloader()`. Meanwhile it waits for the stylesheet, then fills the marquees, Journey, Skills, Awards, Contact, the project modal and the six featured projects, one idle slice each. The zero-gravity spiral is built when it is within 900px of the screen.
-4. Once the intro has ended and the sections exist, it starts the nav state, hero parallax and sound button, then reveals, About counters and the animation sleeper.
+4. Once the intro has ended and the sections exist, it starts the nav state, hero parallax, then reveals, About counters and the animation sleeper.
 5. After the page `load` event, when idle: project schema and Google Analytics.
 
 The film is skipped when: it has been seen before (`intro-seen` in localStorage; "Replay intro" in the footer clears it), reduced motion is on, data saver is on, or the browser reports a 2g or 3g connection.
@@ -39,7 +39,7 @@ Skip, Enter, Escape, errors and stalls start the hero at 0s with a 0.5s fade.
 
 The `-m` files are a 720x720 crop of the 1280x720 originals, starting at x=560. If you change the hero video or its framing, update the film and both crops.
 
-`hero-loop*.mp4` is the first 18.7s (562 frames) of `hero-ivb*.mp4`, copied without re-encoding and without sound, so every frame is identical. Cut it again if `hero-ivb` changes: `ffmpeg -i hero-ivb.mp4 -t 18.66 -an -c copy -movflags +faststart hero-loop.mp4`.
+The full minute with sound (`hero-ivb*.mp4`) is no longer used on the page and is kept as the source. `hero-loop*.mp4` is the first 18.7s (562 frames) of `hero-ivb*.mp4`, copied without re-encoding and without sound, so every frame is identical. Cut it again if `hero-ivb` changes: `ffmpeg -i hero-ivb.mp4 -t 18.66 -an -c copy -movflags +faststart hero-loop.mp4`.
 
 ## Overlay lines
 
@@ -73,7 +73,7 @@ The caption shows from 0.5 to 2.6. The letterbox bars slide away from 10.5, over
 | About counters, `about-stats.js` | Tiles come into view, once | Count finishes |
 | Nav and progress bar, `nav.js` | Scroll, one frame at a time | Same frame |
 
-CSS animations (marquees, Journey pulse, italic drift, scroll hints, sound bars) pause when their section is off screen or the tab is hidden (`js/sleep.js`). The hero video pauses off screen.
+CSS animations (marquees, Journey pulse, italic drift, scroll hints) pause when their section is off screen or the tab is hidden (`js/sleep.js`). The hero video pauses off screen.
 
 ## Scroll and pointer listeners
 
@@ -100,8 +100,6 @@ One: `.proj-modal`, only while a project is open and only with a mouse. Touch sc
 | Intro, desktop | `intro-film.mp4`, poster | 2.91MB, 33KB |
 | Hero loop, phone | `hero-loop-m.mp4`, poster | 0.30MB, 14KB |
 | Hero loop, desktop | `hero-loop.mp4`, poster | 0.67MB, 26KB |
-| Full intro with sound, phone | `hero-ivb-m.mp4` | 1.49MB, only on "Hear my 60s intro" |
-| Full intro with sound, desktop | `hero-ivb.mp4` | 2.79MB, only on "Hear my 60s intro" |
 | Nav | `logo.webp`, `logo-black.webp` | 2KB each |
 | Work | `me-cutout-480.webp` or `me-cutout.webp` | 31KB or 72KB |
 | Work | 24 posters, 480px or 720px wide, lazy | 640KB or 1MB for all 24 |

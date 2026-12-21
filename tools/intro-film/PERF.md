@@ -60,7 +60,7 @@ On desktop the whole page without video went from 2.2MB to 1.0MB.
 | `hero-loop.mp4` | 0.67MB | 4.5MB | Met |
 | `hero-loop-m.mp4` | 0.30MB | 2.5MB | Met |
 
-The budgets for the hero were set for the full 60s video (`hero-ivb.mp4`, 2.79MB, and `hero-ivb-m.mp4`, 1.49MB). Those now load only on "Hear my 60s intro".
+The budgets for the hero were set for the full 60s video (`hero-ivb.mp4`, 2.79MB, and `hero-ivb-m.mp4`, 1.49MB). The page no longer loads those.
 
 The inline CSS covers both the film and the hero, at every screen size. It is 2.5KB over the network.
 
