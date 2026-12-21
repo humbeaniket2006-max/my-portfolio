@@ -14,16 +14,16 @@ What happens, in order:
 4. Once the intro has ended and the sections exist, it starts the nav state, hero parallax, then reveals, About counters and the animation sleeper.
 5. After the page `load` event, when idle: project schema and Google Analytics.
 
-The film is skipped when: it was watched in the last hour (`intro-seen` in localStorage holds the time; "Replay intro" in the footer clears it), reduced motion is on, data saver is on, or the browser reports a 2g or 3g connection.
+The film is skipped when: it was watched in the last hour (`intro-seen` in localStorage holds the time; "Replay intro" in the footer clears it), reduced motion is on, data saver is on, or the browser reports a 2g connection.
 
 ## What runPreloader(onDone) does
 
 1. With `no-intro`, it calls `finish()` straight away.
 2. Otherwise it builds the welcome lines and plays the film as soon as 3 seconds are buffered (`BUFFER_AHEAD`).
-3. At 1.5s after navigation it calls `play()` anyway, because iOS does not buffer ahead on its own. If nothing is playing at 2.5s (`START_BY`), it fades to the hero.
+3. From 1.5s after navigation it calls `play()` if the browser has stopped buffering, because iOS does not buffer ahead on its own. If nothing is playing at 9s (`START_BY`), it fades to the hero, and the next load tries again.
 4. While the film plays, `tick()` updates the lines, caption, bars, counter and shade from `film.currentTime`.
 5. Halfway through, it starts loading the hero video and parks it at 4.267s (`HERO_CUE`).
-6. If the film stands still for 1.5s (`STALL_MS`), it fades to the hero. Time in a hidden tab does not count.
+6. If the film stands still for 5s (`STALL_MS`), it fades to the hero. Time in a hidden tab does not count.
 7. `leave()` runs once: film end, Skip, Enter, Escape, error or stall.
 8. `finish()` hides the overlay, unloads the film, plays the hero, shows the nav, reveals the title (`#hL1`, `#hL2`, `#hSub`) and calls `onDone`.
 
