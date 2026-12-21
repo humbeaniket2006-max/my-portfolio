@@ -152,8 +152,9 @@ export function runPreloader(onDone) {
     cancelAnimationFrame(raf);
     clearTimeout(nudge);
     clearTimeout(giveUp);
-    // Seen for good once it has played. If it never started, only skip it for this visit.
-    try { (started ? localStorage : sessionStorage).setItem(SEEN_KEY, '1'); } catch (e) {}
+    // Once it has played, save the time: index.html skips it for the next hour.
+    // If it never started, only skip it for this visit.
+    try { if (started) localStorage.setItem(SEEN_KEY, Date.now()); else sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
     film.pause();
     if (!seamless) {
       hero = loadHero();
