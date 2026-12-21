@@ -14,12 +14,12 @@
 .pl-film{opacity:0;transition:opacity .3s}
 .pl-film.on{opacity:1}
 
-/* Same gradient as .h-overlay, faded in over the last second of the film */
+/* Same gradient as .h-overlay, faded in over the last three seconds of the film */
 .pl-shade,.h-overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgb(var(--ink-rgb)/.22) 0%,rgb(var(--ink-rgb)/.08) 35%,rgb(var(--ink-rgb)/.48) 70%,rgb(var(--ink-rgb)/.86) 100%)}
 .pl-shade{opacity:0}
 
 /* Letterbox bars */
-.pl-bar{position:absolute;left:0;right:0;height:9vh;background:var(--ink);z-index:2;transition:transform .9s cubic-bezier(.7,0,.3,1)}
+.pl-bar{position:absolute;left:0;right:0;height:9vh;background:var(--ink);z-index:2;transition:transform 1.8s cubic-bezier(.65,0,.35,1)}
 .pl-bar-t{top:0}
 .pl-bar-b{bottom:0}
 .pl-bars-off .pl-bar-t{transform:translateY(-100%)}

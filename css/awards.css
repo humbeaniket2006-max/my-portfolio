@@ -1,5 +1,4 @@
 #awards{position:relative;padding:110px 52px 120px;background:var(--paper-2);overflow:hidden}
-#awards::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgb(var(--ink-rgb)/.08) 1px,transparent 1.2px);background-size:18px 18px;pointer-events:none}
 .aw-hdr{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
 .aw-h2{font-family:var(--serif);font-size:var(--h2-size);line-height:.93;letter-spacing:-.01em;font-weight:900;color:var(--ink)}
 .aw-h2 em{font-style:italic;color:var(--accent)}

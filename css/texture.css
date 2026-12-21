@@ -1,0 +1,11 @@
+/* Texture. Two prints, both taken from the project posters and made by tools/textures/make.py:
+   paper grain under every light section, and a halftone corner to open or close a section.
+   Nothing here moves or sits above the content, so it costs no repaint while the page scrolls. */
+#about,#proj-wrapper,#journey,#skills,#awards,.marq{background-image:url("../assets/textures/paper.webp");background-size:256px}
+
+#about::before,#skills::before,#contact::before{content:'';position:absolute;right:0;bottom:0;width:min(62vw,820px);aspect-ratio:31/21;background:rgb(var(--ink-rgb)/.13);-webkit-mask:url("../assets/textures/halftone-corner.webp") 100% 100%/100% 100% no-repeat;mask:url("../assets/textures/halftone-corner.webp") 100% 100%/100% 100% no-repeat;pointer-events:none}
+#contact::before{bottom:auto;top:0;transform:scaleY(-1);background:rgb(var(--accent-dark-rgb)/.2)}
+
+/* behind the figure in the zero-gravity spiral */
+.zg-room::before{-webkit-mask:url("../assets/textures/halftone-disc.webp") 50% 46%/min(86vh,760px) no-repeat;mask:url("../assets/textures/halftone-disc.webp") 50% 46%/min(86vh,760px) no-repeat}
+.zg-flat .zg-room::before{-webkit-mask-size:min(110vw,520px);mask-size:min(110vw,520px)}
