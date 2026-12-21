@@ -18,14 +18,14 @@ const LINES = [
 ];
 const FILM_LENGTH = 13.7;
 const BUFFER_AHEAD = 3;        // seconds buffered before the film starts
-const NUDGE_AT = 1500;         // ms after navigation: call play() even if the browser buffers lazily (iOS)
-const START_BY = 2500;         // ms after navigation: not playing yet, so go straight in
-const STALL_MS = 1500;         // film frozen this long: fade to the hero
+const NUDGE_AT = 1500;         // ms after navigation: from here, call play() if the browser has stopped buffering (iOS)
+const START_BY = 9000;         // ms after navigation: still not playing, so go straight in. The first frame shows meanwhile
+const STALL_MS = 5000;         // film frozen this long: fade to the hero
 
 // "Replay intro" in the footer: forget that the film was seen and start again from the top.
 export function initReplay() {
   document.getElementById('replayIntro').addEventListener('click', () => {
-    try { localStorage.removeItem(SEEN_KEY); sessionStorage.removeItem(SEEN_KEY); } catch (e) {}
+    try { localStorage.removeItem(SEEN_KEY); } catch (e) {}
     history.scrollRestoration = 'manual';
     location.replace(location.pathname + location.search);
   });
@@ -45,7 +45,7 @@ export function runPreloader(onDone) {
   let hero = null, lastT = -1, movedAt = 0;
 
   // The boot script has already decided: seen before, reduced motion,
-  // data saver or a 2g/3g connection all go straight in.
+  // data saver or a 2g connection all go straight in.
   if (html.classList.contains('no-intro') && !testMode) { finish(); return; }
 
   skip.addEventListener('click', () => leave(false));
@@ -62,7 +62,7 @@ export function runPreloader(onDone) {
   film.addEventListener('ended', () => leave(true));
   film.addEventListener('error', () => leave(false));
   ['loadeddata', 'progress', 'canplay', 'canplaythrough'].forEach(e => film.addEventListener(e, tryStart));
-  const nudge = setTimeout(play, Math.max(0, NUDGE_AT - performance.now()));
+  let nudge = setTimeout(nudgeOn, Math.max(0, NUDGE_AT - performance.now()));
   const giveUp = setTimeout(() => { if (!started) leave(false); }, Math.max(400, START_BY - performance.now()));
   if (film.error) leave(false); else tryStart();
 
@@ -70,6 +70,12 @@ export function runPreloader(onDone) {
     const b = film.buffered;
     const ahead = b.length ? b.end(b.length - 1) : 0;
     if (film.readyState >= 4 || (film.readyState >= 3 && ahead >= BUFFER_AHEAD)) play();
+  }
+
+  // Still downloading: let it buffer, so the film does not stutter. Near the limit, play whatever there is.
+  function nudgeOn() {
+    if (film.networkState === 2 && performance.now() < START_BY - 2500) nudge = setTimeout(nudgeOn, 400);
+    else play();
   }
 
   function play() {
@@ -153,8 +159,8 @@ export function runPreloader(onDone) {
     clearTimeout(nudge);
     clearTimeout(giveUp);
     // Once it has played, save the time: index.html skips it for the next hour.
-    // If it never started, only skip it for this visit.
-    try { if (started) localStorage.setItem(SEEN_KEY, Date.now()); else sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
+    // If it never started, save nothing, so the next load tries again.
+    try { if (started) localStorage.setItem(SEEN_KEY, Date.now()); } catch (e) {}
     film.pause();
     if (!seamless) {
       hero = loadHero();
